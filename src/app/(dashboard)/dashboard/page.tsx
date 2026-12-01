@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getBlogs } from '@/lib/blogs';
 import { getJobs } from '@/lib/careers';
-import { BookOpen, Briefcase, Eye, EyeOff, CheckCircle, XCircle } from 'lucide-react';
+import { getLeads } from '@/lib/leads';
+import { BookOpen, Briefcase, Eye, EyeOff, CheckCircle, XCircle, Inbox, Sparkles, Trophy } from 'lucide-react';
 
 interface Stats {
   totalBlogs: number;
@@ -14,6 +15,9 @@ interface Stats {
   openJobs: number;
   closedJobs: number;
   totalApplicants: number;
+  totalLeads: number;
+  newLeads: number;
+  wonLeads: number;
 }
 
 export default function DashboardPage() {
@@ -23,7 +27,12 @@ export default function DashboardPage() {
   useEffect(() => {
     async function loadStats() {
       try {
-        const [blogs, jobs] = await Promise.all([getBlogs(), getJobs()]);
+        // Leads failing (e.g. rules not yet deployed) shouldn't blank the whole dashboard.
+        const [blogs, jobs, leads] = await Promise.all([
+          getBlogs(),
+          getJobs(),
+          getLeads().catch((err) => { console.error(err); return []; }),
+        ]);
         setStats({
           totalBlogs: blogs.length,
           activeBlogs: blogs.filter((b) => b.status === 'active').length,
@@ -32,6 +41,9 @@ export default function DashboardPage() {
           openJobs: jobs.filter((j) => j.status === 'open').length,
           closedJobs: jobs.filter((j) => j.status === 'closed').length,
           totalApplicants: jobs.reduce((sum, j) => sum + (j.applicantCount || 0), 0),
+          totalLeads: leads.length,
+          newLeads: leads.filter((l) => l.status === 'new').length,
+          wonLeads: leads.filter((l) => l.status === 'won').length,
         });
       } catch (err) {
         console.error(err);
@@ -77,6 +89,19 @@ export default function DashboardPage() {
           <StatCard label="Total Positions" value={stats?.totalJobs ?? 0} icon={<Briefcase size={18} className="text-primary-500" />} />
           <StatCard label="Open" value={stats?.openJobs ?? 0} icon={<CheckCircle size={18} className="text-green-500" />} />
           <StatCard label="Closed" value={stats?.closedJobs ?? 0} icon={<XCircle size={18} className="text-red-400" />} />
+        </div>
+      </div>
+
+      {/* Lead Stats */}
+      <div className="mt-6">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wide">Leads</h2>
+          <Link href="/leads" className="text-sm text-primary-600 hover:underline">View all →</Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <StatCard label="Total Leads" value={stats?.totalLeads ?? 0} icon={<Inbox size={18} className="text-primary-500" />} />
+          <StatCard label="New" value={stats?.newLeads ?? 0} icon={<Sparkles size={18} className="text-amber-500" />} />
+          <StatCard label="Won" value={stats?.wonLeads ?? 0} icon={<Trophy size={18} className="text-green-500" />} />
         </div>
       </div>
 

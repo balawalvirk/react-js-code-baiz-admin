@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import toast from 'react-hot-toast';
-import { BookOpen, Briefcase, LogOut, LayoutDashboard, Menu, X } from 'lucide-react';
+import { BookOpen, Briefcase, LogOut, LayoutDashboard, Menu, X, Inbox } from 'lucide-react';
 import Image from 'next/image';
 import Logo from '../../../public/logo.png';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/blogs', label: 'Blogs', icon: BookOpen },
   { href: '/careers', label: 'Careers', icon: Briefcase },
+  { href: '/leads', label: 'Leads', icon: Inbox },
 ];
 
 export default function Sidebar() {

@@ -26,5 +26,11 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if request.auth != null;
     }
+
+    // Contact submissions (Leads): website contact form can create; only admins read/update/delete
+    match /contactSubmissions/{submissionId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
   }
 }

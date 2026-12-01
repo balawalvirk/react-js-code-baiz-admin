@@ -12,6 +12,10 @@ const statusStyles: Record<string, string> = {
   reviewed: 'bg-yellow-100 text-yellow-700',
   shortlisted: 'bg-purple-100 text-purple-700',
   rejected: 'bg-red-100 text-red-600',
+  contacted: 'bg-yellow-100 text-yellow-700',
+  qualified: 'bg-purple-100 text-purple-700',
+  won: 'bg-green-100 text-green-700',
+  lost: 'bg-gray-100 text-gray-600',
 };
 
 const statusLabels: Record<string, string> = {
@@ -24,6 +28,10 @@ const statusLabels: Record<string, string> = {
   reviewed: 'Reviewed',
   shortlisted: 'Shortlisted',
   rejected: 'Rejected',
+  contacted: 'Contacted',
+  qualified: 'Qualified',
+  won: 'Won',
+  lost: 'Lost',
 };
 
 export default function StatusBadge({ status }: BadgeProps) {

@@ -68,6 +68,19 @@ export interface Applicant {
   appliedAt: Timestamp;
 }
 
+// ─── Lead Types (contactSubmissions) ───────────────────────────
+export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'won' | 'lost';
+
+/**
+ * A contact-form submission. The website controls the exact fields, so
+ * everything besides id/status is read loosely (see src/lib/leads.ts).
+ */
+export interface Lead {
+  id: string;
+  status: LeadStatus;
+  [key: string]: unknown;
+}
+
 // ─── Auth Types ────────────────────────────────────────────────
 export interface AdminUser {
   uid: string;
