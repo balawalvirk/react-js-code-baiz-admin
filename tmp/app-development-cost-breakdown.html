@@ -1,0 +1,215 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Founders rarely ask for a total first. They ask about one feature. How much extra is payments? What does chat add? Why did one quote jump when we mentioned an admin panel?</p>
+<p></p>
+<p>That is the right question, and it is also where most cost guides go vague. This app development cost breakdown answers it honestly. We do not publish a price for each feature, and you should be careful with any agency that does. A feature does not have a fixed price. It has a weight. The same login screen can be light in one app and heavy in another, depending on what sits behind it.</p>
+<p></p>
+<p><strong>TL;DR:</strong> Simple apps start <strong>from $25,000</strong>. Production grade apps run <strong>$60,000 to $120,000 or more</strong>. Marketplace apps start at <strong>$80,000 and up</strong>, and a validation MVP starts <strong>from $25,000</strong>. Maintenance runs <strong>15 to 20 percent of the build cost per year</strong>. Inside those totals, features move the number by their integration surface, their third party dependencies, their testing load, and the maintenance they create forever. This post weighs six common features, shows you how to score your own list, and explains why cutting the right feature matters more than negotiating the total.</p>
+<p></p>
+<blockquote><p>A feature is never just a screen. It is the screen, the data behind it, the edge cases around it, and the testing that proves it works when real users do unexpected things.</p></blockquote>
+<p></p>
+<h2>1. Why There Is No Honest Per Feature Price List</h2>
+<p></p>
+<p>Search for the cost of app features and you will find tidy tables. Login costs this much. Chat costs that much. Those tables look useful, but they hide the thing that actually sets the price.</p>
+<p></p>
+<p>Two apps can both need payments and need completely different work:</p>
+<p></p>
+<ul>
+<li><strong>App one takes a single card payment for one product.</strong> One checkout flow, one payment provider, refunds handled by hand at first.</li>
+<li><strong>App two splits payments between two strangers, holds funds, handles disputes, and pays out on a schedule.</strong> That is a marketplace payment system, with compliance, reconciliation, and failure handling built in.</li>
+</ul>
+<p></p>
+<p>Both quotes will say payments. The work differs by weeks. That is why our published figures live at the level of the whole build, on the <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost page</a>, and why this breakdown talks about weight and drivers instead of invented per feature dollars.</p>
+<p></p>
+<p>What you can do, and what this post teaches, is judge relative weight accurately. If you know which features are heavy, you know where your quote is really going, and you know what to cut when the total is too high.</p>
+<p></p>
+<h2>2. The Four Drivers Behind Every Feature Cost</h2>
+<p></p>
+<p>Every feature, from a login form to live tracking, is priced by the same four drivers. Learn these and you can read any quote.</p>
+<p></p>
+<ol>
+<li><strong>Integration surface.</strong> How many other parts of the app does this feature touch? A static information screen touches almost nothing. Chat touches accounts, notifications, the database, moderation, and the admin panel.</li>
+<li><strong>Third party dependency.</strong> Does the feature rely on an outside service, like a payment provider, a maps provider, or a messaging service? Each dependency adds setup, keys and security work, testing against their system, and behaviour you do not control.</li>
+<li><strong>Testing load.</strong> How many ways can this feature fail, and what happens when it does? A failed push notification is an annoyance. A failed payment is a support ticket, a refund, and a trust problem.</li>
+<li><strong>Ongoing maintenance.</strong> Some features are finished when they ship. Others need care forever: provider updates, policy changes, new edge cases, and monitoring. That cost lands inside the <strong>15 to 20 percent per year</strong> maintenance range, every year.</li>
+</ol>
+<p></p>
+<blockquote><p>When a quote surprises you, do not ask why the total is high. Ask which feature carries the most integration surface and testing load. That is usually the honest answer.</p></blockquote>
+<p></p>
+<h2>3. Login and Accounts: Light on the Surface, Heavy Underneath</h2>
+<p></p>
+<p>Login looks like the cheapest feature in the app. Two fields and a button. The weight depends entirely on what you ask it to do.</p>
+<p></p>
+<p><strong>What keeps it light:</strong></p>
+<p></p>
+<ul>
+<li>Email and password, or one social sign in option</li>
+<li>A standard password reset flow</li>
+<li>One type of user with one set of permissions</li>
+</ul>
+<p></p>
+<p><strong>What makes it heavy:</strong></p>
+<p></p>
+<ul>
+<li>Multiple sign in methods that must link to the same account</li>
+<li>Different user roles, such as customers, providers, and staff, each seeing different things</li>
+<li>Account recovery, verification codes, and login security that has to resist real attacks</li>
+<li>Merging accounts, deleting accounts for privacy compliance, and exporting user data</li>
+</ul>
+<p></p>
+<p>Accounts also touch everything else. Payments need to know who paid. Chat needs to know who is speaking. The admin panel needs to find and manage the account. That integration surface is why experienced teams ask detailed questions about login before quoting, and why our <a href="https://www.codebaiz.com/blogs/react-native-app-cost">React Native app cost breakdown</a> treats accounts as a core cost driver rather than a free extra.</p>
+<p></p>
+<h2>4. Payments: The Feature Where Testing Load Decides</h2>
+<p></p>
+<p>Payments are the clearest example of testing load setting the price. The happy path, a card payment that succeeds, is the easy part. The cost lives in everything around it.</p>
+<p></p>
+<ul>
+<li><strong>Failed and partial payments.</strong> Cards decline, connections drop mid payment, users close the app at the wrong second. Each case needs a designed outcome, not an error.</li>
+<li><strong>Refunds and disputes.</strong> Money has to move backwards cleanly, with records that match.</li>
+<li><strong>Receipts, records, and reconciliation.</strong> Your books, the provider records, and what the app shows the user must agree.</li>
+<li><strong>Split payments.</strong> The moment money divides between parties, as in a marketplace, the work multiplies. That is a core reason marketplace apps start at <strong>$80,000 and up</strong>, a split we break down in our <a href="https://www.codebaiz.com/blogs/marketplace-app-development-cost">marketplace app development cost guide</a>.</li>
+</ul>
+<p></p>
+<p>Payments also carry a permanent maintenance weight. Providers change their rules and their software, and card and store policies shift. A payment flow is never truly finished.</p>
+<p></p>
+<h2>5. Maps and Location: Cheap to Show, Costly to Trust</h2>
+<p></p>
+<p>Putting a map on a screen is quick. Making location trustworthy is the real work.</p>
+<p></p>
+<p><strong>The light version</strong> shows a map, drops pins for fixed places, and opens directions in the phone map app. For many first versions, that is enough.</p>
+<p></p>
+<p><strong>The heavy version</strong> tracks moving people or vehicles live, updates positions constantly, calculates arrival times, and handles what happens when location is wrong, delayed, or turned off. Live tracking adds:</p>
+<p></p>
+<ul>
+<li>Constant data flowing between the app and the backend</li>
+<li>Battery and permission handling on both iPhone and Android</li>
+<li>Fallbacks for weak signal, denied permissions, and stale positions</li>
+<li>Testing across real devices in real streets, not just in an office</li>
+</ul>
+<p></p>
+<p>If your product depends on live location, budget for it as a heavy feature. If it only needs to show where things are, keep it light and spend the money elsewhere.</p>
+<p></p>
+<h2>6. Chat and Messaging: The Feature That Never Stays Small</h2>
+<p></p>
+<p>Founders often add chat expecting a simple message thread. Chat grows because it connects to so much else.</p>
+<p></p>
+<ul>
+<li>It needs <strong>accounts</strong>, so each message has a verified sender</li>
+<li>It needs <strong>push notifications</strong>, or nobody knows a message arrived</li>
+<li>It needs <strong>storage and history</strong>, searchable and backed up</li>
+<li>It needs <strong>safety work</strong> in any public product: blocking, reporting, and moderation tools in the admin panel</li>
+<li>It needs to handle photos, links, and failed sends gracefully</li>
+</ul>
+<p></p>
+<p>That is five other systems touched by one feature. Chat is a good example of why the 1-1-1 rule matters in version one. One problem, one feature, one platform. If chat is not the one feature your product lives or dies on, it is a strong candidate to park for version two, when real users have proven they need it.</p>
+<p></p>
+<h2>7. Push Notifications: Small Feature, Wide Footprint</h2>
+<p></p>
+<p>Push notifications look minor, and the basic version is genuinely light: one service, a few message types, sent at the right moments.</p>
+<p></p>
+<p>The weight grows with targeting and timing:</p>
+<p></p>
+<ul>
+<li><strong>Basic:</strong> order updates, booking reminders, a message arrived alert</li>
+<li><strong>Heavier:</strong> messages targeted by behaviour, location, or user group, with quiet hours, personal preferences, and delivery tracking</li>
+<li><strong>Hidden cost:</strong> permissions. Both stores and users treat notification permission seriously. A clumsy first ask gets denied, and a denied permission is hard to win back, so the flow around the ask needs design and testing, not just code</li>
+</ul>
+<p></p>
+<p>Push also depends on accounts, events inside the app, and often the admin panel. Score it as medium weight in most apps, light only when it truly sends a handful of simple alerts.</p>
+<p></p>
+<h2>8. The Admin Panel: The Feature Founders Forget to Budget For</h2>
+<p></p>
+<p>Almost every app with accounts, payments, or content needs an admin panel, and it is the most commonly forgotten line in early budgets. Founders picture the customer app. The team also has to build the tool your staff will use every day.</p>
+<p></p>
+<p>A useful admin panel usually includes:</p>
+<p></p>
+<ul>
+<li>Finding and managing user accounts</li>
+<li>Viewing and fixing orders, bookings, or payments</li>
+<li>Managing content, listings, or products</li>
+<li>Handling reports, disputes, and support problems</li>
+<li>Basic reporting on what is happening in the product</li>
+</ul>
+<p></p>
+<p>None of this is glamorous, and all of it is real design, build, and testing work. In marketplace builds it is one of the three main parts of the cost, alongside the two user apps. If a quote has no admin panel and your team will manage anything by hand, ask how that work gets done on day one. The answer is often a spreadsheet and a database login, which is a security and time problem waiting to happen.</p>
+<p></p>
+<h2>9. The Feature Cost Weight Scorecard</h2>
+<p></p>
+<p>This is the tool we suggest you run on your own feature list before you ask for quotes. It uses the four drivers from section 2, and it needs no invented prices.</p>
+<p></p>
+<p>Score each feature from 1 to 3 on each driver:</p>
+<p></p>
+<ol>
+<li><strong>Integration surface.</strong> 1 touches almost nothing else, 2 touches two or three systems, 3 touches most of the app.</li>
+<li><strong>Third party dependency.</strong> 1 uses none, 2 uses one standard service, 3 depends on several services or one complex one.</li>
+<li><strong>Testing load.</strong> 1 fails harmlessly, 2 fails visibly and needs support, 3 fails with money, safety, or trust at stake.</li>
+<li><strong>Maintenance.</strong> 1 is finished at launch, 2 needs occasional updates, 3 needs ongoing care, monitoring, or moderation.</li>
+</ol>
+<p></p>
+<p>Then read the total:</p>
+<p></p>
+<ul>
+<li><strong>4 to 6 points: light.</strong> Safe for version one in most apps.</li>
+<li><strong>7 to 9 points: medium.</strong> Keep it if it supports the core job, simplify it if you can.</li>
+<li><strong>10 to 12 points: heavy.</strong> This feature is shaping your total. It should either be the core of the product or be parked.</li>
+</ul>
+<p></p>
+<p>A worked example, using the six features in this post for a typical booking style app:</p>
+<p></p>
+<ul>
+<li><strong>Login and accounts:</strong> 2 + 1 + 2 + 2 = <strong>7, medium</strong></li>
+<li><strong>Payments, single checkout:</strong> 2 + 2 + 3 + 3 = <strong>10, heavy</strong></li>
+<li><strong>Maps, showing fixed locations:</strong> 1 + 2 + 1 + 1 = <strong>5, light</strong></li>
+<li><strong>Chat between users:</strong> 3 + 2 + 2 + 3 = <strong>10, heavy</strong></li>
+<li><strong>Push notifications, basic alerts:</strong> 2 + 2 + 1 + 2 = <strong>7, medium</strong></li>
+<li><strong>Admin panel:</strong> 3 + 1 + 2 + 2 = <strong>8, medium</strong></li>
+</ul>
+<p></p>
+<p>Two heavy features in one first version is a warning sign. In our experience across 300+ projects, the apps that launch on budget usually have one heavy feature, the one that is the product, and everything else kept light or parked. That connects directly to how successful products work in the first place. A validated market, a properly engineered product, and consistent distribution. Problem times Product times Distribution. A first version stuffed with heavy features usually fails the product leg, because the budget ran out before the engineering was finished properly. Our <a href="https://www.codebaiz.com/blogs/how-much-does-it-cost-to-build-an-app">full cost guide</a> shows how these weights add up inside complete app budgets.</p>
+<p></p>
+<h2>10. How the Weights Add Up to the Published Totals</h2>
+<p></p>
+<p>Now place the scorecard against the published bands:</p>
+<p></p>
+<ul>
+<li><strong>Simple app, from $25,000.</strong> A handful of screens, basic accounts, mostly light features, no custom backend or a very small one.</li>
+<li><strong>Validation MVP, from $25,000.</strong> One core flow done properly, one heavy feature at most, everything else light or parked, built on foundations that do not need a rebuild.</li>
+<li><strong>Production grade app, $60,000 to $120,000 or more.</strong> Custom backend, payments, an admin panel, both stores, proper testing. Usually two or three medium to heavy features working together.</li>
+<li><strong>Marketplace app, $80,000 and up.</strong> Two user apps plus admin, split payments, trust and safety features. Heavy features are the product itself, so the floor is higher.</li>
+</ul>
+<p></p>
+<p>If your feature list scores like a production grade app, no honest quote will price it as a simple app. The gap between those two numbers is not profit or padding. It is the weight you just scored yourself. The <a href="https://www.codebaiz.com/our-services/mobile-app-development">mobile app development service page</a> explains how we scope that work in writing before a quote is given.</p>
+<p></p>
+<h2>11. Where to Cut When the Total Is Too High</h2>
+<p></p>
+<p>When a total lands above budget, cutting by weight beats cutting by preference. Work in this order:</p>
+<p></p>
+<ol>
+<li><strong>Park heavy features that are not the core job.</strong> Chat is the usual candidate. Users can often start with email or a simple contact flow.</li>
+<li><strong>Simplify medium features.</strong> Basic push instead of targeted push. Fixed location maps instead of live tracking.</li>
+<li><strong>Phase the admin panel.</strong> Build the parts your team needs on day one, user lookup and order fixes, and add reporting later.</li>
+<li><strong>Never cut testing, security, or account foundations to save money.</strong> Those cuts do not remove cost. They move it to after launch, where it arrives as fixes, refunds, and rebuilds.</li>
+</ol>
+<p></p>
+<blockquote><p>The cheapest feature is the one you do not build yet. The most expensive feature is the one you build badly and rebuild under pressure.</p></blockquote>
+<p></p>
+<h2>12. Frequently Asked Questions</h2>
+<p></p>
+<p><strong>How much do app features cost individually?</strong> There is no honest fixed price per feature. Cost depends on integration surface, third party dependencies, testing load, and maintenance. Use the scorecard in this post to judge relative weight, then anchor your total to the published bands: simple apps from $25,000, production grade $60,000 to $120,000 or more, marketplaces $80,000 and up.</p>
+<p></p>
+<p><strong>What is the most expensive common feature?</strong> Payments with splits, and live location tracking, are usually the heaviest, because failure costs money or trust and both need constant testing and care. Chat is close behind because it touches accounts, notifications, storage, and moderation.</p>
+<p></p>
+<p><strong>What is the cheapest feature to add?</strong> Static content screens, simple forms, and basic push alerts are usually light, as long as they do not pull in new third party services or new user roles.</p>
+<p></p>
+<p><strong>Why did my quote jump when I added an admin panel?</strong> Because an admin panel is a second product surface: user management, orders or payments, content, and reporting, each designed, built, and tested. It is real work, and a quote without one usually means your team manages the app by hand.</p>
+<p></p>
+<p><strong>How much should I budget after launch?</strong> Plan maintenance at 15 to 20 percent of the build cost per year. Heavy features raise the care load inside that range, because providers, store rules, and user behaviour keep changing after launch.</p>
+<p></p>
+<p><strong>Can I get an exact cost for my feature list?</strong> Yes, after the scope is written down. Run the scorecard, bring the list, and a good team will give you a written quote against that exact scope, with the parked features named too.</p>
+<p></p>
+<h2>13. Get a Written Breakdown for Your Own Feature List</h2>
+<p></p>
+<p>If you have a feature list and two quotes that do not match, or a total you cannot explain, start with a free app check. We will look at your product and your plans, weigh the features the way this post does, and tell you honestly where the money is going and what can safely wait.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ projects since 2019, building mobile and web apps that founders can rely on. Reliability is the product. Bring us the list, and we will give you the breakdown in plain words.</p>
+<p></p>
+</body></html>
