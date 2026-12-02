@@ -78,7 +78,18 @@ export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'won' | 'lost';
 export interface Lead {
   id: string;
   status: LeadStatus;
+  /** Label/value pairs parsed from the HTML email body (not stored in Firestore). */
+  bodyFields?: LeadBodyField[];
+  /** Which Firestore field held the HTML body, e.g. "body" (not stored in Firestore). */
+  bodyKey?: string;
   [key: string]: unknown;
+}
+
+export interface LeadBodyField {
+  label: string;
+  value: string;
+  /** Set when the value came from a bulleted list (items joined with ", "). */
+  items?: string[];
 }
 
 // ─── Auth Types ────────────────────────────────────────────────

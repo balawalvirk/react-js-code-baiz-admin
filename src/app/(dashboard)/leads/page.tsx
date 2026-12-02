@@ -13,11 +13,12 @@ import {
   getLeadSubject,
   getLeadMessage,
   toDate,
+  isHtml,
 } from '@/lib/leads';
 import { Lead, LeadStatus } from '@/types';
 import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import toast from 'react-hot-toast';
-import { Trash2, Mail, Phone, Eye, X, Search, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Trash2, Mail, Phone, Eye, X, Search, RefreshCw, ChevronLeft, ChevronRight, Building2 } from 'lucide-react';
 import { format } from 'date-fns';
 
 const STATUS_OPTIONS: { value: LeadStatus; label: string }[] = [
@@ -189,7 +190,6 @@ export default function LeadsPage() {
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="text-left px-4 py-3 font-medium text-gray-600">Name</th>
                   <th className="text-left px-4 py-3 font-medium text-gray-600">Contact</th>
-                  <th className="text-left px-4 py-3 font-medium text-gray-600">Message</th>
                   <th className="text-left px-4 py-3 font-medium text-gray-600">Status</th>
                   <th className="text-left px-4 py-3 font-medium text-gray-600">Received</th>
                   <th className="text-right px-4 py-3 font-medium text-gray-600">Actions</th>
@@ -200,26 +200,20 @@ export default function LeadsPage() {
                   const email = getLeadEmail(lead);
                   const phone = getLeadPhone(lead);
                   const company = getLeadCompany(lead);
-                  const subject = getLeadSubject(lead);
-                  const message = getLeadMessage(lead);
                   return (
                     <tr key={lead.id} className={`hover:bg-gray-50 transition-colors ${lead.status === 'new' ? 'bg-primary-50/30' : ''}`}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-gray-900">{getLeadName(lead) || '—'}</p>
-                        {company && <p className="text-xs text-gray-500">{company}</p>}
+                        <button onClick={() => setViewTarget(lead)} className="font-medium text-gray-900 hover:text-primary-600 text-left">
+                          {getLeadName(lead) || email || '—'}
+                        </button>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col gap-1">
+                          {company && <span className="inline-flex items-center gap-1 text-gray-700 text-xs font-medium"><Building2 size={11} />{company}</span>}
                           {email && <a href={`mailto:${email}`} className="inline-flex items-center gap-1 text-gray-600 hover:text-primary-600 text-xs"><Mail size={11} />{email}</a>}
                           {phone && <a href={`tel:${phone}`} className="inline-flex items-center gap-1 text-gray-600 hover:text-primary-600 text-xs"><Phone size={11} />{phone}</a>}
-                          {!email && !phone && <span className="text-xs text-gray-400">—</span>}
+                          {!company && !email && !phone && <span className="text-xs text-gray-400">—</span>}
                         </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        {subject && <p className="text-xs font-medium text-gray-700 max-w-xs truncate">{subject}</p>}
-                        {message
-                          ? <p className="text-xs text-gray-600 max-w-xs truncate" title={message}>{message}</p>
-                          : !subject && <span className="text-xs text-gray-400">—</span>}
                       </td>
                       <td className="px-4 py-3"><StatusSelect lead={lead} /></td>
                       <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">{formatDate(lead)}</td>
@@ -242,24 +236,20 @@ export default function LeadsPage() {
               const email = getLeadEmail(lead);
               const phone = getLeadPhone(lead);
               const company = getLeadCompany(lead);
-              const message = getLeadMessage(lead);
               return (
                 <div key={lead.id} className="bg-white border border-gray-200 rounded-lg p-4">
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <div>
-                      <p className="font-medium text-gray-900">{getLeadName(lead) || '—'}</p>
-                      {company && <p className="text-xs text-gray-500">{company}</p>}
-                    </div>
+                    <p className="font-medium text-gray-900">{getLeadName(lead) || email || '—'}</p>
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button onClick={() => setViewTarget(lead)} className="p-1.5 rounded text-gray-400 hover:bg-gray-100 transition-colors"><Eye size={14} /></button>
                       <button onClick={() => setDeleteTarget(lead)} className="p-1.5 rounded text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"><Trash2 size={14} /></button>
                     </div>
                   </div>
                   <div className="space-y-1.5 mb-3">
+                    {company && <span className="flex items-center gap-1.5 text-xs text-gray-700 font-medium"><Building2 size={12} />{company}</span>}
                     {email && <a href={`mailto:${email}`} className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-primary-600"><Mail size={12} />{email}</a>}
                     {phone && <a href={`tel:${phone}`} className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-primary-600"><Phone size={12} />{phone}</a>}
                   </div>
-                  {message && <p className="text-xs text-gray-500 line-clamp-2 mb-3">{message}</p>}
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs text-gray-400">{formatDate(lead)}</span>
                     <StatusSelect lead={lead} />
@@ -305,6 +295,7 @@ export default function LeadsPage() {
         <LeadDetailModal
           lead={viewTarget}
           onClose={() => setViewTarget(null)}
+          onDelete={() => setDeleteTarget(viewTarget)}
           statusSelect={<StatusSelect lead={viewTarget} />}
         />
       )}
@@ -321,9 +312,10 @@ export default function LeadsPage() {
   );
 }
 
-// ─── Detail modal: shows every field in the submission ─────────
+// ─── Detail modal ──────────────────────────────────────────────
 
-const HIDDEN_FIELDS = new Set(['id', 'status']);
+const HIDDEN_FIELDS = new Set(['id', 'status', 'bodyFields', 'bodyKey']);
+const DATE_KEYS = new Set(['createdAt', 'submittedAt', 'timestamp', 'date', 'created_at', 'updatedAt']);
 
 function humanize(key: string) {
   return key
@@ -342,46 +334,163 @@ function renderValue(value: unknown): string {
   return String(value);
 }
 
-function LeadDetailModal({ lead, onClose, statusSelect }: { lead: Lead; onClose: () => void; statusSelect: React.ReactNode }) {
-  const entries = Object.entries(lead)
-    .filter(([k]) => !HIDDEN_FIELDS.has(k))
-    .sort(([a], [b]) => a.localeCompare(b));
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?';
+}
+
+type DetailField = { label: string; value: string; items?: string[] };
+
+const isLong = (f: DetailField) => !f.items && (f.value.length > 60 || f.value.includes('\n'));
+
+function LeadDetailModal({
+  lead,
+  onClose,
+  onDelete,
+  statusSelect,
+}: {
+  lead: Lead;
+  onClose: () => void;
+  onDelete: () => void;
+  statusSelect: React.ReactNode;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const name = getLeadName(lead);
+  const email = getLeadEmail(lead);
+  const phone = getLeadPhone(lead);
+  const company = getLeadCompany(lead);
+  const hasBody = (lead.bodyFields?.length ?? 0) > 0;
+
+  // Top-level Firestore fields, minus internals, dates and any raw HTML.
+  const topLevel = Object.entries(lead).filter(
+    ([k, v]) => !HIDDEN_FIELDS.has(k) && !DATE_KEYS.has(k) && k !== lead.bodyKey && !isHtml(v) && v !== '' && v != null
+  );
+
+  // The lead's own details: parsed from the email body, or the top-level fields if there's no body.
+  const details: DetailField[] = hasBody
+    ? lead.bodyFields!
+    : topLevel.map(([k, v]) => ({ label: humanize(k), value: renderValue(v) }));
+
+  // Metadata about the submission itself (only when the details came from the body).
+  const meta: DetailField[] = hasBody
+    ? topLevel.map(([k, v]) => ({ label: k === 'email' || k === 'to' ? 'Sent to' : humanize(k), value: renderValue(v) }))
+    : [];
+
+  const shortFields = details.filter((f) => !isLong(f) && !f.items);
+  const longFields = details.filter(isLong);
+  const listFields = details.filter((f) => f.items);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white rounded-lg shadow-lg max-w-lg w-full mx-4 max-h-[85vh] flex flex-col">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
-          <div>
-            <h3 className="text-base font-semibold text-gray-900">{getLeadName(lead) || 'Lead details'}</h3>
-            <p className="text-xs text-gray-500">{formatDate(lead, 'MMM d, yyyy · h:mm a')}</p>
+      <div className="relative bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+        {/* Header */}
+        <div className="px-6 pt-5 pb-4 border-b border-gray-100">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-semibold flex-shrink-0">
+              {initials(name || email)}
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-lg font-semibold text-gray-900 truncate">{name || email || 'Unknown contact'}</h3>
+              <p className="text-sm text-gray-500 truncate">
+                {[company, `Received ${formatDate(lead, 'MMM d, yyyy · h:mm a')}`].filter(Boolean).join(' · ')}
+              </p>
+            </div>
+            <button onClick={onClose} className="p-1.5 -mr-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
+              <X size={18} />
+            </button>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors"><X size={18} /></button>
+
+          <div className="flex flex-wrap items-center gap-2 mt-4">
+            {email && (
+              <a href={`mailto:${email}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-xs text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
+                <Mail size={12} />{email}
+              </a>
+            )}
+            {phone && (
+              <a href={`tel:${phone}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-xs text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
+                <Phone size={12} />{phone}
+              </a>
+            )}
+            <div className="ml-auto flex items-center gap-2">
+              <span className="text-xs text-gray-500">Status</span>
+              {statusSelect}
+            </div>
+          </div>
         </div>
-        <div className="px-5 py-4 overflow-y-auto">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-gray-600">Status</span>
-            {statusSelect}
-          </div>
-          <dl className="space-y-3">
-            {entries.map(([key, value]) => (
-              <div key={key}>
-                <dt className="text-xs font-medium text-gray-500 uppercase tracking-wide">{humanize(key)}</dt>
-                <dd className="text-sm text-gray-900 whitespace-pre-wrap break-words mt-0.5">{renderValue(value)}</dd>
+
+        {/* Body */}
+        <div className="px-6 py-5 overflow-y-auto space-y-6">
+          {shortFields.length > 0 && (
+            <section>
+              <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Details</h4>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                {shortFields.map((f, i) => (
+                  <div key={`${f.label}-${i}`} className="min-w-0">
+                    <dt className="text-xs text-gray-500">{f.label}</dt>
+                    <dd className="text-sm text-gray-900 font-medium break-words mt-0.5">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {longFields.map((f, i) => (
+            <section key={`${f.label}-${i}`}>
+              <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{f.label}</h4>
+              <div className="rounded-lg bg-gray-50 border border-gray-100 px-4 py-3 text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words">
+                {f.value}
               </div>
-            ))}
-          </dl>
+            </section>
+          ))}
+
+          {listFields.map((f, i) => (
+            <section key={`${f.label}-${i}`}>
+              <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{f.label}</h4>
+              <div className="flex flex-wrap gap-2">
+                {f.items!.map((item) => (
+                  <span key={item} className="px-2.5 py-1 rounded-md bg-primary-50 text-primary-700 text-xs font-medium">{item}</span>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {details.length === 0 && <p className="text-sm text-gray-500">This submission has no details.</p>}
+
+          {meta.length > 0 && (
+            <section className="pt-4 border-t border-gray-100">
+              <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Submission info</h4>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                {meta.map((f) => (
+                  <div key={f.label} className="min-w-0">
+                    <dt className="text-xs text-gray-400">{f.label}</dt>
+                    <dd className="text-xs text-gray-600 break-words mt-0.5">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </div>
-        {getLeadEmail(lead) && (
-          <div className="px-5 py-3 border-t border-gray-200 flex justify-end">
+
+        {/* Footer */}
+        <div className="px-6 py-3 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+          <button onClick={onDelete} className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 transition-colors">
+            <Trash2 size={14} /> Delete
+          </button>
+          {email && (
             <a
-              href={`mailto:${getLeadEmail(lead)}`}
+              href={`mailto:${email}`}
               className="inline-flex items-center gap-2 bg-primary-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary-700 transition-colors"
             >
               <Mail size={14} /> Reply by email
             </a>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
