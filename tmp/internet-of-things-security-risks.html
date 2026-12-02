@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>On the night of 11 October 2026, staff at hundreds of French supermarkets arrived to warm fridges, spoiled food and, in some stores, equipment that had started to catch fire. Attackers had reached the refrigeration controllers over the internet, forced them into a long defrost cycle and pushed temperatures toward <strong>50 degrees Celsius</strong>. Three weeks later, on 2 November, it happened again in stores across Europe.</p>
+<p></p>
+<p>This is not really a story about fridges. It is a story about internet of things security risks in their plainest form. The way in was not exotic. It was a management panel exposed on the open internet, a login that was easy to guess, and controllers so old they no longer received security updates. If that list sounds familiar, it should. We find the same three failures inside startup apps and admin panels, and attackers scan for them in exactly the same way.</p>
+<p></p>
+<p><strong>TL;DR:</strong> The fridge attacks succeeded because three basic doors were left open. <strong>One, a control panel reachable from the public internet. Two, weak or predictable credentials. Three, end of life equipment with no patches left.</strong> Your app probably does not run a fridge, but it does run an admin panel, a backend, staging sites, vendor tools and connected services. Check those three doors first. This post explains what actually happened, separates confirmed facts from claims, and gives you a seven check audit you can run this week.</p>
+<p></p>
+<blockquote><p>The attackers did not need to break a strong lock. In most of these stores, there was barely a lock at all.</p></blockquote>
+<p></p>
+<h2>1. What Actually Happened, Based on the Reporting So Far</h2>
+<p></p>
+<p>Facts first, because this story is still developing and some early claims have already shifted.</p>
+<p></p>
+<ul>
+<li><strong>First wave, 11 to 12 October 2026.</strong> Attackers compromised refrigeration controllers at up to <strong>700 French supermarkets</strong>, according to the Paris prosecutor figure reported after the attack. Stores from Intermarche and Netto, Cooperative U, Carrefour, Monoprix and others were hit. Controllers were put into defrost with food still inside, temperatures climbed to around <strong>50 degrees Celsius</strong> in many stores after several hours, and whole aisles of food had to be discarded. Losses were reported in the <strong>tens of millions of euros</strong>.</li>
+<li><strong>Second wave, 2 November 2026.</strong> A similar attack hit <strong>more than 115 supermarkets</strong> across Europe, with affected stores reported in Belgium, Luxembourg, the Netherlands, Sweden, Estonia, Ireland, Portugal, Italy, Germany, Finland and other countries.</li>
+<li><strong>Blood storage was also targeted.</strong> Three blood banks run by the French Blood Establishment were attacked in the second wave. Staff monitoring caught the attempt and intervened before blood plasma was damaged.</li>
+<li><strong>The equipment.</strong> Investigators identified Danfoss refrigeration controllers, mainly the AK-SM800 and AK-SC355 system managers, with Copeland controllers also reported in Belgium. Each unit runs a web server for remote management.</li>
+<li><strong>End of life is central.</strong> The AK-SC355 reached end of life in <strong>2016</strong> and the AK-SM800 in <strong>May 2021</strong>. Neither receives security updates any more.</li>
+</ul>
+<p></p>
+<p>Two points need care. <strong>Attribution is not settled for both waves.</strong> On 9 November, France blamed an IRGC affiliated unit, Shahid Kaveh, for the first wave only. No perpetrator has been identified for the November wave. And <strong>no specific CVE has been tied to the attacks</strong> in the primary reporting. CERT-FR, part of ANSSI, did not name one vulnerability as responsible for every compromise. Its alert focused on the exposure itself.</p>
+<p></p>
+<h2>2. The Way In: Three Failures, None of Them Sophisticated</h2>
+<p></p>
+<p>Strip away the scale and the headlines, and the entry method was basic. That is the whole lesson.</p>
+<p></p>
+<h3>Failure one: a management panel on the open internet</h3>
+<p></p>
+<p>The controllers ran a web server that technicians could reach remotely. In too many stores, that server was reachable from the public internet, with no VPN and no firewall in front of it. CERT-FR said plainly that exposing a management interface to the internet is contrary to good practice, and its first instruction was to disconnect or filter every exposed unit.</p>
+<p></p>
+<p>Scanners find these panels automatically. Censys counted <strong>1,825 exposed Danfoss management consoles in France alone</strong> on the day of the first attack. Reporting based on Shodan searches put the wider number of Danfoss interfaces at <strong>more than 4,500</strong>. Nobody had to target one specific supermarket. They only had to search.</p>
+<p></p>
+<h3>Failure two: a login anyone could guess</h3>
+<p></p>
+<p>Many of the controllers could be accessed with the username <strong>admin</strong> and the current date as the password, a feature researchers call the code of the day. Security firm Claroty had found and reported these weaknesses in <strong>2025</strong>. Danfoss disclosed the findings on <strong>24 March 2025</strong> and later issued updated software for its current models. Stores that had not updated, and stores running end of life models that could not be updated, stayed exposed.</p>
+<p></p>
+<p>A predictable password is not a password. It is a sign that says the door is open to anyone who knows the trick, and the trick was presented publicly at DEF CON in August 2026.</p>
+<p></p>
+<h3>Failure three: kit that could never be fixed</h3>
+<p></p>
+<p>Even a store that wanted to patch had a problem if its controller was end of life. There was no patch to apply. CERT-FR warned that a factory reset does not fix this. An end of life unit put back on the internet stays vulnerable. The only real options were isolation or replacement.</p>
+<p></p>
+<blockquote><p>Exposed panel, guessable login, unpatchable kit. Any one of these is a risk. Together, they are an invitation.</p></blockquote>
+<p></p>
+<h2>3. Why This Is an App Story, Not Just a Fridge Story</h2>
+<p></p>
+<p>Founders read a story like this and think, we do not run supermarkets. True. But the pattern maps directly onto the products we audit.</p>
+<p></p>
+<ul>
+<li><strong>Your admin panel is their management console.</strong> Most apps have an admin area for managing users, orders, content or payments. If that panel is reachable by anyone who finds the address, protected only by a login form, you have the same first failure.</li>
+<li><strong>Your staging and test systems are their second store.</strong> Staging sites, test backends, old dashboards and forgotten tools are often left public with weak credentials, because they were only meant to be temporary. Attackers do not care that you call it staging if it connects to real data.</li>
+<li><strong>Your default and shared accounts are their admin login.</strong> A shared team password, a vendor account that was never changed, a test account with a simple password that survived to production. These are the app version of admin plus the date.</li>
+<li><strong>Your unmaintained dependencies are their end of life controller.</strong> An old library, a plugin nobody updates, a server image from two years ago. When support ends, security fixes stop, but the exposure does not.</li>
+<li><strong>Your vendor access is their contractor problem.</strong> Many supermarkets did not even run their own refrigeration. Contractors did, under their own remote access arrangements, and the retailers did not always know which stores were exposed. Startup teams have the same gap with agencies, freelancers and SaaS tools that hold broad access long after the work ended.</li>
+</ul>
+<p></p>
+<p>In our own audit work, the pattern repeats. Production secrets sitting in source code. One shared salt for every password. A verification code handed back in the API response. None of these needed a genius attacker. They needed a scanner, patience and a door left open. We wrote up why those flaws keep appearing in <a href="https://www.codebaiz.com/blogs/ai-generated-app-security-vulnerabilities">our post on AI generated app security vulnerabilities</a>.</p>
+<p></p>
+<p>The other parallel is the alarm. The fridge attack worked partly because defrost is a normal function, and alarms are often paused while it runs. The attackers used the system correctly, just maliciously, and extended defrost cycles so warnings came late. Apps have the same blind spot. If your alerts only watch for crashes, and not for strange admin logins, unusual data exports or sudden setting changes, a misuse of normal features can run for hours before anyone notices.</p>
+<p></p>
+<h2>4. The Exposed Door Audit: Seven Checks for Your Own Product</h2>
+<p></p>
+<p>This is the checklist we suggest you run this week. It maps each fridge failure to its app equivalent. Score each check green, amber or red honestly.</p>
+<p></p>
+<ol>
+<li><strong>Can your admin panel be reached from the public internet without a VPN, allow list or extra protection?</strong> Green means access is restricted before the login screen. Red means anyone who finds the address gets a login form.</li>
+<li><strong>Does any account still use a default, shared or predictable password?</strong> Check admin accounts, vendor accounts, test accounts and old team accounts. Red means any shared password is still live.</li>
+<li><strong>Is multi factor authentication on for admin, hosting, code, database and payment accounts?</strong> Green means it is on everywhere that matters. Amber means it is on for some.</li>
+<li><strong>Can you list every public system you run?</strong> App backend, admin panel, staging, dashboards, old marketing tools, connected devices and vendor panels. If you cannot list it, you cannot secure it. An incomplete list is a red.</li>
+<li><strong>Is anything in that list end of life or unpatched?</strong> Old libraries, unsupported plugins, neglected servers, devices that no longer get updates. Red means an exposed system has no patch path.</li>
+<li><strong>Who outside your team can still log in?</strong> Former developers, old agencies, contractors and tools you stopped using. Green means access is reviewed and removed when work ends.</li>
+<li><strong>Would you notice a normal feature being misused?</strong> Alerts for unusual admin actions, bulk exports, setting changes and logins at odd hours, watched by a person. Red means your only alerts are crash reports.</li>
+</ol>
+<p></p>
+<p><strong>How to read the score:</strong></p>
+<p></p>
+<ul>
+<li><strong>No reds, one or two ambers: good shape.</strong> Fix the ambers in your next sprint and repeat the audit quarterly.</li>
+<li><strong>One or two reds: this is your security sprint.</strong> Pause feature work on the affected area until the door is closed. In his own advice to founders, the pattern is simple. Take one or two sprints and focus only on security. Audit secrets, rotate credentials, review authentication and check permissions. You would be surprised how much safer a product gets in two focused weeks.</li>
+<li><strong>Three or more reds: get an independent review before you build more.</strong> More features on top of open doors only raise the cost of the eventual incident. Our <a href="https://www.codebaiz.com/blogs/production-readiness-audit">production readiness audit guide</a> explains what a full review covers.</li>
+</ul>
+<p></p>
+<h2>5. What to Fix First, in Order</h2>
+<p></p>
+<p>If the audit finds problems, order matters. Do these in sequence.</p>
+<p></p>
+<ol>
+<li><strong>Take exposed panels off the open internet.</strong> Put admin and management access behind a VPN, an allow list or your identity provider. This is what French operators did in days. Censys tracked the exposed consoles in France falling by <strong>88 percent</strong>, from 1,825 to 220, in the three weeks after the first attack. Disconnection was the fastest fix, and it worked.</li>
+<li><strong>Rotate and replace weak credentials.</strong> Change every default and shared password, give each person their own account, and turn on multi factor authentication. If a secret was ever shared widely or committed to code, rotate it. Deleting the line does not delete the history.</li>
+<li><strong>Patch what can be patched, isolate what cannot.</strong> Update supported systems now. For end of life kit, take it off the network or replace it. Do not reset it and reconnect it and call that fixed.</li>
+<li><strong>Cut old access.</strong> Remove former team members, old agencies and unused vendor accounts. Limit each remaining vendor to only the systems they need.</li>
+<li><strong>Add misuse alerts.</strong> Alert on admin setting changes, bulk data access and unusual logins, with an alert path that does not depend on the same system an attacker might control.</li>
+</ol>
+<p></p>
+<p>Notice what is not on this list. There is no exotic tool to buy and no advanced technique to learn. The fridge hack was stopped by the basics, done quickly, in the right order.</p>
+<p></p>
+<h2>6. The Bigger Point for Founders</h2>
+<p></p>
+<p>A successful product needs three things working together. A validated market, a properly engineered product, and consistent distribution. Problem times Product times Distribution. Security sits inside the product leg, and when it fails, it takes the other two with it. The French stores had demand and distribution. None of that mattered on the morning the stock had to be thrown away.</p>
+<p></p>
+<p>That is why we push back when founders treat security as a later phase. The app works is not a technical review. A product can demo well, sell well and still be one scanned panel away from a very public incident. Reliability is what serious customers actually buy, and a basic security failure is the fastest way to destroy it.</p>
+<p></p>
+<p>You do not need to become a security expert. You need to know which doors your product has, who holds the keys, and whether anyone would notice if the wrong person walked in. The fridge operators who moved fastest after October were not the ones with the biggest budgets. They were the ones who finally had a list.</p>
+<p></p>
+<h2>7. Frequently Asked Questions</h2>
+<p></p>
+<p><strong>How were the fridges hacked?</strong> Based on CERT-FR reporting and the investigation coverage, attackers reached Danfoss refrigeration controllers through management web servers exposed on the public internet. Many units used a predictable login, the username admin with the current date as the password, and key models were end of life with no security updates. No specific CVE has been officially tied to every compromise.</p>
+<p></p>
+<p><strong>Who carried out the supermarket fridge attacks?</strong> France blamed an IRGC affiliated unit for the October wave in France. No perpetrator has been identified for the November wave, and CERT-FR itself did not attribute the attacks. Treat stronger claims with care until investigators publish more.</p>
+<p></p>
+<p><strong>What is an exposed admin panel risk in an app?</strong> It is the same failure in software form. If your admin panel, staging system or vendor dashboard is reachable by anyone on the internet and protected only by a login, scanners will find it. Restrict access before the login screen, use individual accounts and turn on multi factor authentication.</p>
+<p></p>
+<p><strong>How do attackers find exposed panels and devices?</strong> With public scanning tools and search engines for connected devices, such as Shodan and Censys. They index internet facing systems continuously, so an exposed panel does not stay a secret. If a scanner can find it, an attacker can too.</p>
+<p></p>
+<p><strong>What should a small startup check first?</strong> Run the seven checks in this post. Start with internet exposure, default and shared passwords, and end of life or unpatched systems. Those three were the fridge hack, and they are the most common serious findings in app audits too.</p>
+<p></p>
+<p><strong>Does taking a system offline fix the vulnerability?</strong> No. It removes the easiest path to it, which is the right emergency move. The underlying flaw stays until the system is patched, properly restricted or replaced. CERT-FR made the same point about resetting end of life controllers.</p>
+<p></p>
+<h2>8. Get Your Doors Checked Before a Scanner Does</h2>
+<p></p>
+<p>If this post made you think of a panel, a staging site or an old account you are not sure about, that uncertainty is the finding. Start with a <a href="https://www.codebaiz.com/free-app-check">free app check</a>. We will review your product, look at the exposed doors the way this post describes, and give you a written verdict in plain words, what to fix now, what can wait, and what needs a rebuild conversation. If the verdict is that the foundations need work, our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue service</a> explains how that work is scoped.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ projects since 2019, building mobile and web apps, and a growing share of our work is securing and rebuilding products that were shipped without these basics. Bring us the list of systems you run, and we will help you close the doors in the right order.</p>
+<p></p>
+</body></html>
