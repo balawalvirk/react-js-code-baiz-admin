@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>The build did not crash. It slowed down. Updates got shorter. Dates moved twice, then a third time. Now you have an app that opens, a login that mostly works, a few screens that look finished, and no honest answer to the only question that matters: how close is this to something real users can use?</p>
+<p></p>
+<p>That is the position most founders are in when they search for help to finish my half built app. You still have code. You may still be talking to the original developer. What you do not have is a verified picture of what exists, and without that picture, every quote a new team gives you is a guess.</p>
+<p></p>
+<p><strong>TL;DR:</strong> Do not ask a new team to just keep building. <strong>First, freeze scope so the target stops moving. Second, verify every promised feature against the spec on a real device and sort it into works, half works or missing. Third, run the foundation test to decide finish or rebuild. Fourth, ship a smaller first release built around one problem, one feature and one platform.</strong> The rest of this post walks through each step in order.</p>
+<p></p>
+<blockquote><p>Half built is not a measurement. Until someone tests what is there, 80 percent done usually means the easy 80 percent is done.</p></blockquote>
+<p></p>
+<h2>1. First, Freeze the Scope</h2>
+<p></p>
+<p>A stalled build and a moving target feed each other. Every new idea added mid-build gives the team another reason the old work is not finished, and gives you another screen that is half done instead of a product that is done.</p>
+<p></p>
+<p>Freezing scope means three things, in writing:</p>
+<p></p>
+<ul>
+<li><strong>The feature list is closed.</strong> Write down every feature that was promised for version one. Anything not on that list is parked, no matter how good the idea is. Parked does not mean deleted. It means it waits until after launch.</li>
+<li><strong>The spec is the reference.</strong> Find the original brief, proposal or message thread that describes what was agreed. If there are two versions, pick one and mark it as the version you will test against. A new team cannot verify work against a moving memory.</li>
+<li><strong>Changes go through one gate.</strong> From now on, a change only enters version one if it fixes something that blocks a user from completing the core job. Everything else goes on the parked list.</li>
+</ul>
+<p></p>
+<p>This feels harsh, and founders resist it because the parked features often feel essential. They are usually not. The early rule we use with founders is the 1-1-1 rule: <strong>ONE problem, ONE feature, ONE platform.</strong> A half built app that tries to solve five problems on two platforms is exactly how builds stall. Freeze it back to one core loop that a user can complete end to end, and the finish line becomes visible again.</p>
+<p></p>
+<p>If your developer is still involved, tell them plainly that the scope is frozen and why. A good developer will be relieved. A developer who insists on adding features before finishing the core is telling you something about why the build stalled.</p>
+<p></p>
+<h2>2. Build the Half-Built App Inventory</h2>
+<p></p>
+<p>This is the step most takeovers skip, and it is the step that decides everything else. Do not accept a progress report. Build an inventory by testing.</p>
+<p></p>
+<p>Take the frozen feature list and test each item yourself, or sit with the new team while they do it, on a real device with a real account. For each feature, record one of three verdicts:</p>
+<p></p>
+<ul>
+<li><strong>Works.</strong> A user can complete the flow from start to finish without help, and the result is saved correctly. Login that returns you to the right screen counts. Login that works once and then loops does not.</li>
+<li><strong>Half works.</strong> The screen exists and part of the flow runs, but something in the middle is missing, stubbed or broken. A payment screen that never reaches the payment provider is half works. A list that loads sample data instead of real data is half works.</li>
+<li><strong>Missing.</strong> It was promised and it is not there in any usable form. No screen, no backend, or a button that goes nowhere.</li>
+</ul>
+<p></p>
+<p>Add two columns beside the verdict: <strong>what you tested</strong> (the exact steps you took) and <strong>what broke</strong> (in plain words). That record is what a new team prices from. Without it, you will pay for discovery twice.</p>
+<p></p>
+<p><strong>How to read the inventory:</strong></p>
+<p></p>
+<ul>
+<li><strong>Mostly works, a few half works: finish it.</strong> The build is closer than it feels. The remaining work is a defined list, and a new team can quote it properly.</li>
+<li><strong>A long half works column: finish smaller.</strong> This is the most common pattern we see. The screens were built wide instead of deep. Cut version one back to the flows that fully work plus the one or two half built flows the core loop truly needs, and park the rest.</li>
+<li><strong>Mostly missing, despite months of updates: stop and run the foundation test in section 4 before spending more.</strong> If the visible work is this thin, the invisible work usually is too.</li>
+</ul>
+<p></p>
+<blockquote><p>A founder can build this inventory in an afternoon. You do not need to read code to test whether a flow works. You need the spec, a phone and the discipline to write down what actually happened.</p></blockquote>
+<p></p>
+<p>This inventory is also your protection in the handover itself. When the new team takes over, the inventory is the shared record of what existed on day one. Our <a href="https://www.codebaiz.com/blogs/app-handover-checklist">app handover checklist</a> covers the accounts, keys and files that should change hands alongside it.</p>
+<p></p>
+<h2>3. Secure Accounts and Code, in One Line</h2>
+<p></p>
+<p>Before the new team writes a line of code, make sure the code, store accounts, backend and keys are in accounts you own and control. If any of that is still only in the old developer&#x27;s name, fix that first. Our guide on <a href="https://www.codebaiz.com/blogs/who-owns-the-code-in-app-development">who owns the code in app development</a> lists the five groups to check. If your developer has stopped responding entirely, that is a different emergency, and our post on <a href="https://www.codebaiz.com/blogs/my-developer-disappeared">what to do when your developer disappeared</a> covers the recovery order.</p>
+<p></p>
+<p>That is all this post needs to say on ownership. It matters, and it is covered properly elsewhere. The decision in front of you is what to do with the build itself.</p>
+<p></p>
+<h2>4. Run the Foundation Test Before You Decide Finish or Rebuild</h2>
+<p></p>
+<p>An inventory tells you how much is built. It does not tell you whether what is built is worth finishing. That is a different question, and it is the one founders get wrong in both directions. Some throw away sound work because they are frustrated. Others pour money into finishing a build whose foundations were never right.</p>
+<p></p>
+<p>The test we use is the one from our guide on whether to <a href="https://www.codebaiz.com/blogs/rebuild-vs-refactor-app">rebuild or refactor an app</a>. In short, a new team checks whether the foundations were laid correctly:</p>
+<p></p>
+<ul>
+<li><strong>The framework and language choices</strong> are current and supportable, not abandoned or heavily customised away from the standard path.</li>
+<li><strong>The architecture</strong> separates concerns cleanly enough that one change does not break three other screens.</li>
+<li><strong>The security foundations</strong> are sound: passwords stored properly, keys kept out of the app code, and user data protected by real access rules.</li>
+<li><strong>The code is organised</strong> well enough that a new engineer can find where a feature lives without reverse engineering the whole project.</li>
+</ul>
+<p></p>
+<p><strong>If the foundations pass, finish the existing build.</strong> Frustration is not a reason to rebuild. Sound foundations with a long half works list is a finishing job, and finishing is almost always faster and cheaper than starting again.</p>
+<p></p>
+<p><strong>If one or more foundations fail, finishing is the expensive option.</strong> You would pay to complete features on top of architecture or security that has to be replaced anyway. In that case a rebuild, run side by side while the current version stays available where it can, is the honest route. A full production grade rebuild sits in the same published range as a new production build, <strong>$60,000 to $120,000 or more</strong>, which is exactly why this decision should be made on a test, not on a feeling.</p>
+<p></p>
+<p>Notice what is not in the test: how the screens look, how long the old team took, or how much you have already spent. Money already spent is gone either way. The only question that protects the next dollar is whether the base is sound.</p>
+<p></p>
+<h2>5. What a New Team Actually Needs From You</h2>
+<p></p>
+<p>Founders often ask what to hand over. A good new team will ask for these things, and having them ready shortens the assessment from weeks to days:</p>
+<p></p>
+<ul>
+<li><strong>The frozen feature list and the spec</strong> you tested against, including the inventory from section 2.</li>
+<li><strong>Access, not copies.</strong> Repository access, store account access, backend and analytics access, in your accounts. Screenshots and zip files go stale the day they are sent.</li>
+<li><strong>The honest history.</strong> What was paid for, what was disputed, why the build stalled, in plain facts. A new team that knows where the bodies are buried will not charge you to dig them up.</li>
+<li><strong>Your launch criteria.</strong> What must be true for you to put this in front of real users? Name it now: the core flow working, payments tested with real money if you take payments, and crash reporting in place are a sensible minimum.</li>
+<li><strong>One decision maker.</strong> Takeovers stall when three people give the new team three different priorities. One person owns the parked list and the go or no go calls.</li>
+</ul>
+<p></p>
+<p>Our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue and takeover service</a> page sets out how we run this: secure what is yours first, then a free check, then a written verdict of fix, fix and harden, or rebuild, before any paid build work starts. Whatever team you use, insist on that order. A team that wants to start building before it has verified what exists is repeating the mistake that stalled the first build.</p>
+<p></p>
+<h2>6. Ship a Smaller First Release on Purpose</h2>
+<p></p>
+<p>Suppose the verdict is finish. The fastest safe finish is rarely the original full list. It is a smaller release that does the core job properly.</p>
+<p></p>
+<p>Sequence it like this:</p>
+<p></p>
+<ol>
+<li><strong>Stabilise first.</strong> Fix anything that loses user data, exposes data, or breaks the core flow. Nothing new ships on top of an unsafe base.</li>
+<li><strong>Complete the core loop.</strong> One problem, one feature, one platform, finished end to end and tested on real devices. This is the release.</li>
+<li><strong>Test with real paths, not demos.</strong> Real sign ups, real data, a real payment if payments are in scope, and the boring paths too: forgotten passwords, empty states, a lost connection mid-flow.</li>
+<li><strong>Add crash and usage reporting before launch.</strong> If you cannot see what users hit after release, you are guessing again, and guessing is what got the build here.</li>
+<li><strong>Release, then unpark in order.</strong> Once real users are in, the parked list gets reprioritised by evidence, not by whoever argued loudest during the build.</li>
+</ol>
+<p></p>
+<p>There is a bigger reason to ship the smaller version. A successful product needs a validated market, a properly engineered product, and consistent distribution. <strong>Problem times Product times Distribution.</strong> A half built app has a product leg that never got finished, so no amount of marketing fixes it, and no market feedback arrives to guide it. Shipping a tight first version, even a narrow one, is what restarts the other two legs. Founders who wait for the full vision usually wait forever.</p>
+<p></p>
+<h2>7. What This Costs, Stated Honestly</h2>
+<p></p>
+<p>We will not invent a price for finishing your specific app, because nobody honest can price it before the inventory and the foundation test exist. What we can give you is the published shape of the outcomes:</p>
+<p></p>
+<ul>
+<li><strong>The check and written verdict are free</strong> in our process. You learn whether you have a finish job or a rebuild before build money moves.</li>
+<li><strong>A finish job is quoted as a written fix list</strong> once the inventory is verified, priced before work starts, not billed as open ended hours against a vague percentage.</li>
+<li><strong>A rebuild is a production build:</strong> <strong>$60,000 to $120,000 or more</strong>, scoped like a new app, because that is what it is.</li>
+<li><strong>A fresh, narrow first version</strong> scoped from scratch starts from the published MVP level of <strong>$25,000</strong>, which is sometimes the right comparison if the existing code fails the foundation test and the scope is cut back hard.</li>
+<li><strong>After launch, plan maintenance at 15 to 20 percent of build cost per year</strong>, so the finished app does not slide back into a second stall.</li>
+</ul>
+<p></p>
+<p>Anyone who quotes you a finish price from a screenshot and a phone call is selling you the same uncertainty you just lived through.</p>
+<p></p>
+<h2>8. Frequently Asked Questions</h2>
+<p></p>
+<p><strong>How long does it take to finish a half built app?</strong> It depends entirely on the inventory. A build that is mostly works with a short half works list can be finished in a small number of sprints. A build with failing foundations is not a finishing job at all, it is a rebuild with a normal build timeline. Beware any timeline given before someone has tested what exists.</p>
+<p></p>
+<p><strong>Should I keep paying my current developer while a new team assesses the app?</strong> Freeze new feature payments until the inventory is done. Pay what is contractually owed for work already delivered, but do not fund more building into an unverified base. The assessment is short, and it protects both sides.</p>
+<p></p>
+<p><strong>Can a new team finish an app written in a framework they did not choose?</strong> Often, yes, if the foundations pass the test in section 4 and the stack is current and supportable. We build in React Native, and we take over React Native builds regularly. An abandoned or heavily customised stack is one of the foundation failures that can push the verdict toward rebuild.</p>
+<p></p>
+<p><strong>What if I do not have the original spec?</strong> Rebuild a short one from the inventory itself. List what the app must do for its core user, test what exists against that list, and treat anything beyond it as parked. The inventory becomes the working spec for the finish.</p>
+<p></p>
+<p><strong>Is it ever right to abandon the code and start again without a rebuild plan?</strong> Starting again is a rebuild, whether you call it that or not, and it should be scoped and priced as one. The only bad version is the unplanned one, where the old code is deleted before the new scope, data migration and launch path are agreed.</p>
+<p></p>
+<p><strong>What should I do this week?</strong> Three things. Freeze the feature list in writing. Build the inventory by testing every promised feature on a real device. Then get an independent foundation check before you approve another build invoice.</p>
+<p></p>
+<h2>9. Get a Written Verdict on Your Half Built App</h2>
+<p></p>
+<p>If you are staring at an app that is nearly done for the third month in a row, start with a <a href="https://www.codebaiz.com/free-app-check">free app check</a>. Bring the frozen feature list and whatever spec you have. We will test what actually works, run the foundation check, and give you a written verdict in plain words: finish it, finish it smaller, or rebuild it, with the reasons and the costs in the open. Then you decide, with the full picture, whether we do the work or you take the verdict back to your current team.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ projects since 2019 across mobile and web, and a large share of our work is taking over and finishing products that stalled with another team. Reliability is the whole point: a verified inventory, a verdict in writing, and a version on your phone at the end of each sprint, so nearly done finally becomes done.</p>
+<p></p>
+</body></html>
