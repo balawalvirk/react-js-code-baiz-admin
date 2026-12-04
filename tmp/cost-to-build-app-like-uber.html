@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Every few months a founder asks us for the cost to build an app like Uber, and the first quote they got somewhere else was for one app. That is the problem. Uber is not one app. It is two apps and a dispatch system that have to agree with each other in real time, while money moves between strangers.</p>
+<p></p>
+<p><strong>TL;DR:</strong> A ride hailing product prices from the marketplace band, not the simple app band. <strong>On our published <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost</a> page, a marketplace app is $80,000 and up, because it is two user apps plus admin, payments and trust features.</strong> A smaller first version in one city, with one vehicle type and manual work behind the scenes, can start at that floor. Live tracking depth, split payments and surge pricing are what push the total toward and past the production grade band of <strong>$60,000 to $120,000 or more</strong>. The rest of this post shows the split.</p>
+<p></p>
+<blockquote><p>When a quote for an Uber style product sounds like a quote for a normal app, one of the three parts is missing from the quote. It will not be missing from the bill later.</p></blockquote>
+<p></p>
+<h2>1. Why the Cost to Build an App Like Uber Starts at the Marketplace Band</h2>
+<p></p>
+<p>A simple app starts from <strong>$25,000</strong> on our cost page. A production grade business app runs <strong>$60,000 to $120,000 or more</strong>. A marketplace app is listed separately at <strong>$80,000 and up</strong>, and a ride hailing product belongs in that row, for one structural reason.</p>
+<p></p>
+<p>In a normal app, one user does one job. In a ride hailing product, two users do opposite jobs at the same moment, and the system has to match them, price the trip, track it, take payment and split that payment, all while both people are watching a map move. That matching moment is the product. Everything else is screens around it.</p>
+<p></p>
+<p>Our guide to <a href="https://www.codebaiz.com/blogs/marketplace-app-development-cost">marketplace app development cost</a> makes the same point for marketplaces in general: you are building a customer app, a provider app and an admin system, plus payments that split money between strangers and trust features that keep both sides safe. A taxi app development cost follows exactly that maths, with live location added on top. Anyone who prices it as a single app has not built one.</p>
+<p></p>
+<h2>2. The Three Parts You Are Actually Paying For</h2>
+<p></p>
+<h3>The rider app</h3>
+<p></p>
+<p>This is the part founders picture. It looks simple because Uber made it feel simple.</p>
+<p></p>
+<ul>
+<li><strong>Accounts and booking.</strong> Sign up, saved places, pickup and drop off entry, fare estimate before confirming.</li>
+<li><strong>Live map and tracking.</strong> The rider watches the driver approach, sees the car and plate, and follows the trip in progress.</li>
+<li><strong>Payments and receipts.</strong> Card payment, trip history, receipts, refunds and tips.</li>
+<li><strong>Ratings and support.</strong> Rating the driver, reporting a problem, getting help inside the app.</li>
+</ul>
+<p></p>
+<p>The hidden work is state. The rider app has to stay correct through searching, matched, driver arriving, trip started, trip ended and payment failed, and it has to recover cleanly when a phone loses signal mid-trip. That state machine, tested properly, is real engineering time.</p>
+<p></p>
+<h3>The driver app</h3>
+<p></p>
+<p>Founders often treat this as a smaller copy of the rider app. It is a different product with a different user, someone who is driving while using it.</p>
+<p></p>
+<ul>
+<li><strong>Availability and trip offers.</strong> Go online, receive a trip request, accept or decline within seconds, navigate to pickup.</li>
+<li><strong>Trip handling.</strong> Arrive, start trip, end trip, handle a rider who does not show up.</li>
+<li><strong>Earnings.</strong> Trip earnings, payout history, weekly totals, tax documents in some markets.</li>
+<li><strong>Documents and checks.</strong> Licence, insurance and vehicle details uploaded and approved before the first trip.</li>
+</ul>
+<p></p>
+<p>The driver app also carries the safety load. Big clear controls, minimal typing, and flows that work with gloves, glare and one hand are not polish. They are the difference between a tool drivers keep using and one they delete after a week.</p>
+<p></p>
+<h3>The dispatch backend and admin</h3>
+<p></p>
+<p>This is the part nobody demos and everybody pays for.</p>
+<p></p>
+<ul>
+<li><strong>Matching logic.</strong> Which driver gets which request, based on distance, direction and availability.</li>
+<li><strong>Pricing logic.</strong> Fare calculation, minimum fares, cancellation fees, and surge pricing if you include it.</li>
+<li><strong>The admin panel.</strong> Approving drivers, handling disputes, issuing refunds, setting commission, blocking abusive accounts, running reports.</li>
+<li><strong>Payments plumbing.</strong> Charging the rider, holding the platform commission, paying out the driver, and reconciling all of it when something fails halfway.</li>
+</ul>
+<p></p>
+<p>Our <a href="https://www.codebaiz.com/our-services/mobile-app-development">mobile app development</a> service page describes a marketplace build the same way: two user apps plus an admin system, payments and trust features. If a proposal you are holding has no line for dispatch or admin, the proposal is incomplete, whatever its total says.</p>
+<p></p>
+<h2>3. The Dispatch Loop Cost Splitter</h2>
+<p></p>
+<p>This is the original value element in this post. When we scope a ride hailing product, we split the budget across the loop first, then argue about features. Here is that split applied to the two published anchors, the <strong>$80,000</strong> marketplace floor and a <strong>$120,000</strong> production example. The percentages are our scoping pattern, not per feature prices. We publish no per feature prices, and neither should anyone else. Our <a href="https://www.codebaiz.com/blogs/app-development-cost-breakdown">app development cost breakdown</a> explains why features are priced by weight, not by line item.</p>
+<p></p>
+<ul>
+<li><strong>Rider app, about 25 percent.</strong> At the floor, about $20,000 of the $80,000. At $120,000, about $30,000.</li>
+<li><strong>Driver app, about 20 percent.</strong> At the floor, about $16,000. At $120,000, about $24,000.</li>
+<li><strong>Dispatch backend and matching, about 30 percent.</strong> At the floor, about $24,000. At $120,000, about $36,000. This is the largest share, and it should be. The backend is the product.</li>
+<li><strong>Admin panel, payments and trust work, about 15 percent.</strong> At the floor, about $12,000. At $120,000, about $18,000.</li>
+<li><strong>Testing, store launch and hardening, about 10 percent.</strong> At the floor, about $8,000. At $120,000, about $12,000.</li>
+</ul>
+<p></p>
+<p>Read any quote against this shape. If the backend and admin together are a tiny slice of the total, the quote is front loaded on screens and the hard part has been left for later, which usually means left for you to fund in phase two.</p>
+<p></p>
+<blockquote><p>The map is not the expensive part. The expensive part is everything that has to stay true while the map moves.</p></blockquote>
+<p></p>
+<h2>4. What Drives the Price Up</h2>
+<p></p>
+<p>Four drivers account for most of the spread between an $80,000 first version and a much larger build.</p>
+<p></p>
+<ul>
+<li><strong>Live tracking depth.</strong> A pin that updates every few seconds on a trip screen is one job. Smooth continuous movement, accurate arrival estimates, route recalculation and driver direction are a bigger one. Location also drains battery and uses paid map services, so the design choices here affect running costs too.</li>
+<li><strong>Split payments.</strong> Charging a rider is standard. Splitting that charge between a driver and the platform, holding payouts, handling refunds that reverse a split, and producing clean records for both sides is where payment work multiplies. This is the single most underestimated line in on demand app development cost.</li>
+<li><strong>Surge and dynamic pricing.</strong> Surge looks like a multiplier. Underneath it sits rules: when it triggers, how it is capped, how it is shown to riders, how drivers are told, and how disputes about it are handled. Each rule is build, test and support load.</li>
+<li><strong>Trust and safety features.</strong> Identity checks, document approval, trip sharing, emergency contact flows, ratings on both sides, fraud signals and account blocking. Skip these and the product may launch, but the first serious incident becomes your support team, your legal problem and your reputation, all at once.</li>
+</ul>
+<p></p>
+<p>Two more drivers are quieter. Multiple cities and vehicle types multiply pricing rules, driver rules and admin work. And native builds for both sides multiply everything: one cross platform codebase per side is how most of our builds keep the total sane, which is the same approach we take across our React Native work.</p>
+<p></p>
+<h2>5. What a Smaller First Version Cuts, and What It Must Keep</h2>
+<p></p>
+<p>A first version does not need to be Uber. It needs to complete one loop reliably for one group of users in one place. This is where the 1-1-1 rule earns its keep: <strong>ONE problem, ONE feature, ONE platform.</strong> For ride hailing, read platform as one city and one service type. One problem, getting a trusted ride across town. One core feature, the booked and tracked trip. One market, the place you can actually recruit drivers in.</p>
+<p></p>
+<p>Use the Core Loop Test before anything is priced. Sort every feature into one of three buckets:</p>
+<p></p>
+<ol>
+<li><strong>Core loop.</strong> Without it, no trip happens. Accounts, booking, matching, live trip tracking, payment, receipts.</li>
+<li><strong>Trust layer.</strong> Without it, strangers will not use it twice. Driver approval, ratings both ways, trip records, a way to report a problem and get a human answer.</li>
+<li><strong>Later.</strong> Without it, the trip still happens. Surge pricing, scheduled rides, multiple vehicle classes, corporate accounts, loyalty points, in app chat with canned replies, wallet top ups.</li>
+</ol>
+<p></p>
+<p>Version one is buckets one and two, done properly. Bucket three is a list you keep, not a list you fund on day one. Our <a href="https://www.codebaiz.com/blogs/mvp-app-development">MVP app development</a> guide covers this scoping discipline in full, and it matters here more than in most categories, because the temptation is to copy Uber&#x27;s current feature list, which is the product of more than a decade of funded iteration, not a launch scope.</p>
+<p></p>
+<p>What can be manual at first is also a real saving. Driver approval can be a human reviewing documents in the admin panel. Support can be a phone number and a person. Payout review can be a weekly check by your team. Manual behind the scenes is not cheating. It is how you learn what is worth automating.</p>
+<p></p>
+<p>What you cannot cut is the foundation. Accounts, data and payments set up in your name, a backend that logs every trip and every payment state, and testing on real devices in real streets. A cheap first version that gets the foundations wrong is the most expensive version there is, because the rebuild starts from the production grade band, <strong>$60,000 to $120,000 or more</strong>, with live users inside it.</p>
+<p></p>
+<h2>6. The Costs After Launch That Founders Forget</h2>
+<p></p>
+<p>The build is not the whole cost of owning this product.</p>
+<p></p>
+<ul>
+<li><strong>Maintenance.</strong> Plan on <strong>15 to 20 percent of the build cost per year</strong> for updates, monitoring, store changes and small fixes. On an $80,000 build, that is roughly $12,000 to $16,000 a year. On a $120,000 build, roughly $18,000 to $24,000 a year.</li>
+<li><strong>Maps and location services.</strong> Map loads, routing and geocoding are paid services with usage based pricing. A busy service uses a lot of all three. We quote no vendor figures here because pricing changes, but treat it as a real monthly line that grows with trips, not a rounding error.</li>
+<li><strong>Payment processing.</strong> Every trip carries a card processing fee, and split payouts carry their own terms. Model this per trip before you set your commission, not after.</li>
+<li><strong>Support and operations.</strong> A ride hailing product is an operation, not just software. Driver onboarding, dispute handling and out of hours cover are people costs that start on day one.</li>
+</ul>
+<p></p>
+<p>This is also where the bigger framework applies. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. <strong>Problem times Product times Distribution.</strong> Ride hailing fails the maths in a specific way: the product can be excellent and the app can still starve, because distribution here means drivers and riders in the same streets at the same hours. Budget for that recruitment reality alongside the build, or the build budget is the only number that will ever look right.</p>
+<p></p>
+<h2>7. How to Read a Quote for an App Like Uber</h2>
+<p></p>
+<p>When two quotes land, run these checks before you compare totals:</p>
+<p></p>
+<ol>
+<li><strong>Count the parts.</strong> Does the quote name the rider app, the driver app, the dispatch backend and the admin panel separately? If not, ask what is merged and what is missing.</li>
+<li><strong>Find the split payment line.</strong> If payouts to drivers are described in one sentence, the hardest payment work has not been scoped.</li>
+<li><strong>Ask what is manual in version one.</strong> A good team will tell you proudly what they are deliberately not automating yet. A vague team automates everything on paper and delivers it late.</li>
+<li><strong>Check the ownership basics.</strong> Store accounts, code, backend and payment accounts in your name from day one.</li>
+<li><strong>Compare the shape, not just the total.</strong> Use the Splitter in section 3. A quote that is cheap because the backend is thin is not cheap. It is deferred.</li>
+</ol>
+<p></p>
+<h2>8. Frequently Asked Questions</h2>
+<p></p>
+<p><strong>How much does it cost to build an app like Uber in one city?</strong> A one city first version with one vehicle type prices from the marketplace band, <strong>$80,000 and up</strong>, on our published cost page. That covers the rider app, driver app, dispatch backend and admin, with payments and trust features included. More cities, vehicle types and pricing rules move the total up from there.</p>
+<p></p>
+<p><strong>Can I build a taxi app for $25,000?</strong> $25,000 is our starting figure for a simple app with few screens and no custom backend. A ride hailing product has a custom backend at its core, two user apps and split payments, so it does not fit that band. A $25,000 quote for a full Uber style product is leaving out parts you will have to fund later.</p>
+<p></p>
+<p><strong>What is the most expensive part of a ride hailing app?</strong> The dispatch backend and matching system, at roughly 30 percent of the build in our scoping pattern, followed by the two apps. Split payments and trust features are the most commonly underestimated work inside that total.</p>
+<p></p>
+<p><strong>How long does an app like Uber take to build?</strong> We do not publish a fixed timeline for a build this size, because the scope decisions in this post move it a lot. What we can say is that the scope is agreed in writing first, with the features left for later named too, and your written quote carries the timeline for that exact scope.</p>
+<p></p>
+<p><strong>Should I copy Uber&#x27;s features for version one?</strong> No. Copy the core loop, not the feature list. One problem, one feature, one market, with the trust layer included and everything else parked for after launch. Uber&#x27;s current app is a decade of funded additions, not a starting scope.</p>
+<p></p>
+<p><strong>What does it cost to run after launch?</strong> Maintenance at <strong>15 to 20 percent of the build cost per year</strong>, plus usage based maps and location services, payment processing on every trip, and the people costs of running the operation, driver onboarding and support.</p>
+<p></p>
+<h2>9. Get an Honest Number for Your Version</h2>
+<p></p>
+<p>If you are pricing a ride hailing or on demand product, start with the shape, not a sales call. Bring the city, the vehicle type and the core loop you want in version one, and we will tell you honestly which band it lands in and what is driving it there. If you already hold a quote that looks too good, we are happy to read it against the Splitter above and show you what is missing.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ projects since 2019, across mobile and web, and a large share of our work is taking products that were built badly or built halfway and making them reliable. Reliability is the boring thing founders pay for after they have been burned once, and it is the thing we build for first.</p>
+<p></p>
+</body></html>
