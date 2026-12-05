@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p><strong>TL;DR:</strong> On 20 November 2026, Anthropic mathematician Levent Alpöge announced that he had, working with Claude, produced a proof of the Riemann hypothesis. The proof is about <strong>17 million lines of code</strong> in a language called Lean. Independent mathematicians ran it, and the organisations behind Lean certified that both the statement and the proof are correct. And yet no human being fully understands why it works. That gap, between output that checks out and output that people understand, is the most important software story of the year. It is also the exact gap we now see inside AI built apps every week, at a much smaller scale and with much worse verification.</p>
+<p></p>
+<h2>1. What actually happened, in plain words</h2>
+<p></p>
+<p>The Riemann hypothesis is a statement about prime numbers, first made by Bernhard Riemann in 1859. It says there is a hidden pattern in how prime numbers are spread out. For more than 160 years, nobody could prove it. It is one of the seven Millennium Prize Problems named by the Clay Mathematics Institute, each carrying a prize of one million dollars.</p>
+<p></p>
+<p>On 20 November 2026, Levent Alpöge, a mathematician at Anthropic, posted a short note that began with a remarkable sentence. He wrote that he believed he had, working with Claude, discovered a proof of the Riemann hypothesis. He also said the method extends to a broader version of the problem, the generalised Riemann hypothesis for a family of related functions.</p>
+<p></p>
+<p>Here is the part that matters for anyone who builds software. The proof was not published as a readable paper. Alpöge released it as a formal proof written in Lean, a programming language built for mathematics, where a small checker program called a kernel verifies that every single step follows logically from the steps before it. The release ran to roughly <strong>17.4 million lines of Lean code across about 175,000 files</strong>. There is no human readable write up of the full argument. The four page note that came with it is a sketch, and at least one senior mathematician, Andrew Granville of the University of Montreal, publicly called that sketch garbled and said a clearer write up should have come first.</p>
+<p></p>
+<p>So the world received the most important proof in mathematics as a mountain of machine written code that machines could check and people could not read. Hold that picture. It is the whole post.</p>
+<p></p>
+<h2>2. What has been verified, and what has not</h2>
+<p></p>
+<p>Because this story is still new, it is worth separating three things that are often blurred together: what the machines checked, what independent people confirmed, and what is still open.</p>
+<p></p>
+<p><strong>What the machines checked.</strong> A Lean proof only counts if the kernel accepts every step. Independent researchers, including Andrew Sutherland at MIT, unpacked the files and compiled the whole proof themselves. Sutherland reported that all of the modules compiled, and that the proof rests only on Lean&#x27;s three standard axioms, with nothing extra smuggled in. Other mathematicians repeated the verification using several independent checker programs, not just Lean&#x27;s own.</p>
+<p></p>
+<p><strong>What independent people confirmed.</strong> The first question a sceptic asks is whether the code proved the real Riemann hypothesis, or a quietly different statement that merely looks like it. Reviewers separated the statement from the proof and compared it against the recognised formal statement of the hypothesis held in Mathlib, the shared mathematics library. On 21 November, the Lean Focused Research Organization and the Mathlib Initiative issued a joint statement saying they have full confidence that the proof is correct, and certifying that both the statement and the proof are correct. Sutherland told Scientific American that the chance anything is fishy is approximately zero.</p>
+<p></p>
+<p><strong>What is still open.</strong> Understanding. Mathematician James Maynard said he suspects the proof will turn out to be correct, even though it currently exists as incomprehensible code. Maksym Radziwill pointed to the lack of human understanding in the formalisation, which runs against what a traditional proof is supposed to give you. A proof, historically, is not just a certificate that something is true. It is an explanation that other humans can learn from, build on and trust for reasons they can state. This one delivers the certificate without the explanation. Work has already started to shrink the proof into shorter, more readable versions, and those versions have also passed formal checks, but as of early December no mathematician has worked through the full argument, and the Clay Mathematics Institute still listed the problem as active, because official recognition follows its own slower process of publication and review.</p>
+<p></p>
+<blockquote><p>A machine can certify that an answer is right without anyone being able to explain why it is right. That sentence now describes a landmark proof. It also describes a growing share of the software businesses run on.</p></blockquote>
+<p></p>
+<p>The same day made the contrast sharper. Hours after the Alpöge announcement, Stanford mathematician Ravi Vakil posted a rival proof written entirely by a human, Alessandro Masullo. That proof is the traditional kind, an argument people can read. It is also, by its author&#x27;s own account, still being fixed and checked. So mathematics now has one proof that is verified but unreadable, and one that is readable but not yet verified. Every founder shipping AI generated code is living inside a smaller version of that exact trade off.</p>
+<p></p>
+<h2>3. Why this is a software story, not just a maths story</h2>
+<p></p>
+<p>It is tempting to file this under amazing science news and move on. Do not. The pattern underneath it is the pattern of modern app development, just at an extreme scale.</p>
+<p></p>
+<p>AI generation has become very cheap and very fast. Verification has not kept the same pace, and understanding has fallen further behind both. In your app, the equivalent of the Lean kernel is your test suite, your code review and your security checks. Most AI built apps we are handed have none of those in any serious form. The code was generated, it appeared to work in a preview, and it shipped. There was no kernel. There was not even a careful reader.</p>
+<p></p>
+<p>We wrote about the security side of this in our post on <a href="https://www.codebaiz.com/blogs/ai-generated-app-security-vulnerabilities">why AI generated app security vulnerabilities keep happening</a>. The flaws there, keys left in source code, one time codes returned in API responses, weak password hashing, are what unverified generation looks like at the small end. The Riemann story is the large end of the same spectrum. The output can be brilliant. It can even be correct. And the team that owns it can still be unable to answer the simplest questions about it. What does this part do. Why is it written this way. What breaks if we change it.</p>
+<p></p>
+<p>There is a line we use with founders, and it applies here exactly. <strong>The app works is not a technical review.</strong> A proof that compiles is not an explanation, and an app that opens is not evidence that it was built properly. In both cases, the surface result is real, and in both cases it tells you almost nothing about whether the thing underneath is safe to depend on.</p>
+<p></p>
+<h2>4. Correct is not the same as maintainable</h2>
+<p></p>
+<p>Suppose, generously, that every line of AI generated code in your app is correct today. It does the right thing for every user, in every case you have tested. You still have three problems that correctness does not solve.</p>
+<p></p>
+<h3>Nobody can safely change it</h3>
+<p></p>
+<p>Software is not finished at launch. Prices change, store rules change, a payment provider updates its API, a regulator asks a new question. Every one of those moments requires a human to open the code, understand the relevant part, and change it without breaking three other parts. Code nobody understands turns every change into a gamble. Teams respond the way anyone would. They stop changing it, or they bolt new code around the edges, and the product slowly freezes in place while the market moves.</p>
+<p></p>
+<h3>Nobody can properly secure it</h3>
+<p></p>
+<p>Security review is reading with hostile intent. A reviewer asks how each part could be abused, what it trusts, and where the secrets live. That work is impossible to do well on code the team cannot explain. You cannot audit what you cannot follow. This is why the flaws in AI built apps are so often basic. It is not that the AI chose weak security on purpose. It is that no human ever read the result with the question, how would I break this, in mind.</p>
+<p></p>
+<h3>Nobody can honestly price or plan around it</h3>
+<p></p>
+<p>When a founder asks us what it will cost to add a feature or fix a problem, the honest answer depends on the state of the existing code. Understandable code can be estimated. Opaque code cannot. Every quote becomes a guess, every timeline a hope, and the founder ends up paying for surprises that a readable codebase would have shown on day one. This is the practical meaning of ai built software risk. It is not a dramatic hack headline. It is a business that cannot plan.</p>
+<p></p>
+<h2>5. The Understandability Audit: five checks for any AI generated codebase</h2>
+<p></p>
+<p>This is the original tool in this post, built for a non-technical founder holding an app that was partly or mostly generated by AI tools. You do not need to read code to run it. You need to ask five questions and insist on evidence, not reassurance.</p>
+<p></p>
+<ol>
+<li><strong>The named explainer test.</strong> Pick three core flows, sign up, payment and one thing your users do daily. Ask for the name of the human who can explain, out loud and in plain words, how each flow works end to end. Green: a named person explains each flow without reading from the code. Amber: one person can explain some flows. Red: nobody can, or the answer is that the AI wrote it.</li>
+<li><strong>The statement match test.</strong> The mathematicians asked whether the code proved the real hypothesis or a lookalike. Ask the same of your app. Is there a written spec of what the app is supposed to do, and has anyone checked the app against it, flow by flow. Green: a spec exists and a check against it is documented. Amber: a spec exists but was never checked. Red: there is no spec, so correct has no meaning.</li>
+<li><strong>The independent behaviour test.</strong> Are there automated tests that prove the important behaviours, written or reviewed by a human, that run on every change. Green: tests cover money, accounts and data, and you have seen a recent passing run. Amber: some tests exist but coverage is unknown. Red: testing means someone tapped through the app once.</li>
+<li><strong>The change safety test.</strong> Ask for the last three changes that were shipped, and whether any of them broke something unrelated. Green: changes ship in small steps with a way to roll back, and breakages are rare and explained. Amber: changes ship but surprises happen. Red: the team fears touching parts of the app, or every fix creates a new bug.</li>
+<li><strong>The exit readability test.</strong> If this team stopped tomorrow, could a new team take over from the code and documents alone. Green: a competent new team could be productive in weeks. Amber: takeover is possible but slow and archaeology heavy. Red: the app is effectively owned by whoever or whatever generated it, and that is not you.</li>
+</ol>
+<p></p>
+<p>Score it simply. <strong>Mostly green:</strong> ship and keep the review habit. <strong>Mostly amber:</strong> the app can continue, but under supervision, with a human reviewer reading every significant AI generated change before it ships. <strong>Two or more reds:</strong> stop adding features. The next money you spend should buy understanding first, a proper review of what exists, because features built on unreadable foundations multiply the problem.</p>
+<p></p>
+<blockquote><p>Generation is getting cheaper every quarter. Understanding is not. The teams that win will be the ones who budget for understanding as a real cost, not an optional extra.</p></blockquote>
+<p></p>
+<h2>6. Expert in the loop is the business model now</h2>
+<p></p>
+<p>We made this argument in a different setting in our post on <a href="https://www.codebaiz.com/blogs/15-an-hour-expert-yc-request-for-startups">the $15 an hour expert and the future of AI app development</a>. The pattern was that AI lets a generalist produce expert level output, and the value moves to the expert who checks it. The Riemann proof is that pattern at the highest possible level. A world class mathematician steered the work, chose the line of attack from a simpler test case, and guided the model through areas he openly says he has not fully mastered. The machine did an enormous amount of the technical work. The human supplied the direction, the judgement and the decision about what would count as proof. Then a community of independent experts did the verifying.</p>
+<p></p>
+<p>Notice what did not happen. Nobody serious suggested skipping the experts because the machine was confident. The verification effort was massive and immediate, hundreds of cores, multiple independent checkers, a public statement only after the statement itself had been compared against the trusted reference. That is what a mature field does when the stakes are real. It spends serious effort on checking, in proportion to how much depends on the result.</p>
+<p></p>
+<p>Ten days later, the same company made the point in a second way. On 30 November, Anthropic chief executive Dario Amodei announced that the company is delaying pretraining of its next model by at least six weeks, from November to January, moving more than 100 engineers onto safety and security work, and trialling a 14 day wait before a new model is used to improve its successor. He stated plainly that the delay was proactive and not caused by an incident. Whatever you think of the policy argument around it, the operational signal is hard to miss. Even the company that builds the generator is choosing to slow generation down so that checking, security and understanding can catch up.</p>
+<p></p>
+<p>Our post on <a href="https://www.codebaiz.com/blogs/ai-agent-development-for-startups">whether your app should have an AI agent</a> applies the same logic inside a product. Autonomy is earned in levels, through evaluation, not granted because the demo worked. The rule is consistent across all three stories. The more powerful the generation, the more valuable the verification. Expert review is not a tax on AI speed. It is the thing that makes AI speed safe to use.</p>
+<p></p>
+<h2>7. What a founder should do this month</h2>
+<p></p>
+<p>You do not need 17 million lines of anything to act on this. Four moves cover most of the risk.</p>
+<p></p>
+<ul>
+<li><strong>Run the Understandability Audit above on your own app.</strong> Be honest about the reds. Most founders who do this find at least two, and finding them now is cheap compared to finding them during a failed launch or a security incident.</li>
+<li><strong>Put a human review gate in front of AI generated changes.</strong> From now on, no significant generated code ships until a named engineer has read it and can explain it. This one rule prevents most of the damage, because it forces understanding to be created at the moment the code is written, when it is cheapest.</li>
+<li><strong>Write the spec you wish you had.</strong> Even a short document, the core flows and what each must do, turns future checking from opinion into comparison. It is your version of the Mathlib statement, the trusted reference everything else is measured against.</li>
+<li><strong>Keep your verification independent.</strong> The person or team checking the work should not be the one who produced it, human or AI. The mathematicians did not take the author&#x27;s word, and they did not take the model&#x27;s word. They reran everything themselves. Founders deserve the same standard for the software their business depends on.</li>
+</ul>
+<p></p>
+<p>Underneath all of this sits the framework we use for every product. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. The middle term is the one this story is about. A product can now be generated faster than it can be understood, and a product nobody understands is not properly engineered, however impressive its output looks on day one. Miss that leg, and eventually the machine breaks, usually at the moment growth makes changing the software most urgent.</p>
+<p></p>
+<h2>8. Frequently asked questions</h2>
+<p></p>
+<p><strong>Has the Riemann hypothesis actually been proved?</strong> The formal proof has been machine verified and certified as correct by the Lean and Mathlib organisations, and independent mathematicians who recompiled it say the chance of an error is approximately zero. It has not yet been humanly understood in full, and official prize recognition follows a separate, slower process, so mathematicians describe it carefully: verified, certified, and still being absorbed.</p>
+<p></p>
+<p><strong>Does this mean AI is better than human mathematicians now?</strong> No. The work was a collaboration. A human mathematician chose the strategy, guided the model, and decided what counted as a proof, and a human community verified the result. What it shows is that AI, directed and checked by experts, can now produce frontier level work that no single human could have produced or reviewed alone.</p>
+<p></p>
+<p><strong>My app was built with AI tools. Should I be worried?</strong> Not automatically. AI assisted code that a competent team has read, tested and can explain is ordinary modern software. Worry when nobody can explain the code, there is no spec, and testing means tapping through the app. Run the five checks in section 5 and let the answers, not the tool that wrote the code, decide.</p>
+<p></p>
+<p><strong>Can automated testing replace human review of AI generated code?</strong> No, and the Riemann story shows why. The Lean kernel is the strongest automated checker in existence, and mathematicians still insisted on checking that the statement matched the real problem, and still want a human understandable version. Tests prove the behaviours someone thought to specify. Review catches the behaviours nobody thought about, including the insecure and the quietly wrong ones.</p>
+<p></p>
+<p><strong>What does this mean for the cost of building an app?</strong> Generation is getting cheaper, so a larger share of a sensible budget moves to specification, review, testing and security. That is not a reason to spend more overall. It is a reason to stop spending the whole budget on generation and then discovering, at launch, that understanding your own product is the expensive part.</p>
+<p></p>
+<h2>9. Get an independent read on your app</h2>
+<p></p>
+<p>If your app was built with heavy AI assistance and nobody on your team can fully explain how it works, that is fixable, and it is much cheaper to fix now than after a launch, a breach or a failed handover. Start with a <a href="https://www.codebaiz.com/free-app-check">free app check</a>. We read the code, run the checks in this post against your real product, and give you a written verdict in plain words: what is sound, what is risky, and what needs human understanding built around it before you scale. Then you decide what happens next, with the full picture in front of you.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched more than 300 mobile and web projects since 2019, and a growing share of our work is exactly this: taking AI assisted products that nobody fully understands and turning them into software a business can safely depend on. Our <a href="https://www.codebaiz.com/our-services/mobile-app-development">mobile app development</a> work is built on a simple belief that this story just proved at the highest level. Generation is cheap. Understanding is the product.</p>
+<p></p>
+</body></html>
