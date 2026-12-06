@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p><strong>TL;DR:</strong> Supabase is a good database platform. The problem is one setting. <strong>Supabase row level security</strong>, usually shortened to RLS, is the rule that decides which rows in a table a signed in user is allowed to see. If RLS is off on a table in your public schema, anyone who holds your app public key can read and write every row in that table. That key is not a secret. It ships inside your app. AI building tools often create tables through SQL, where RLS does not turn on by itself, and the app still works perfectly in preview. So the leak ships quietly. This post explains RLS in plain words, why it gets missed, and a five minute check you can run on your own app today.</p>
+<p></p>
+<h2>1. What supabase row level security actually does, in plain words</h2>
+<p></p>
+<p>Think of a table as a filing cabinet. Each row is one folder. One folder holds one user profile, one order, one message, one payment record.</p>
+<p></p>
+<p>Without RLS, the cabinet has no locks on the folders. Anyone who can open the cabinet drawer can pull out any folder. In Supabase, opening the drawer is easy. Your app talks to the database through a public key, sometimes called the anon key or the publishable key. That key is designed to be public. It sits in your app code and in your web page source. Anyone can find it in minutes.</p>
+<p></p>
+<p>RLS puts a lock on every folder. When a request comes in, Postgres, the database underneath Supabase, checks a written rule called a policy before it returns anything. The most common policy is simple: <strong>a user can only see rows where the user ID on the row matches their own signed in user ID</strong>. In SQL that rule is written with auth.uid(), which returns the ID of the user making the request.</p>
+<p></p>
+<p>Supabase documentation is direct about the stakes. A table in the public schema is reachable through the Data API. Until you enable row level security and write a policy, anyone holding your project publishable key can read and write every row in it.</p>
+<p></p>
+<p>That one sentence is the whole risk. No hacking skill is needed. No password needs to be guessed. The door is simply open, and the key to the building is printed on the front of the app.</p>
+<p></p>
+<blockquote><p>The app works is not a technical review. An app with RLS off works beautifully for its owner and equally beautifully for a stranger reading the same data.</p></blockquote>
+<p></p>
+<h2>2. What happens when RLS is on, and what happens when it is off</h2>
+<p></p>
+<p>This is where founders get confused, because both states look fine from the front of the app.</p>
+<p></p>
+<h3>When RLS is off</h3>
+<p></p>
+<ul>
+<li><strong>Anyone with the public key can list the whole table.</strong> Profiles, emails, phone numbers, orders, private notes, whatever the table holds.</li>
+<li><strong>They can often write as well.</strong> Insert, update and delete follow the same open door unless separate controls stop them.</li>
+<li><strong>Your own testing shows nothing wrong.</strong> You sign in, you see your data, the app feels correct. The problem only appears when someone asks for data that is not theirs.</li>
+</ul>
+<p></p>
+<h3>When RLS is on but no policy exists yet</h3>
+<p></p>
+<ul>
+<li><strong>The Data API returns no rows.</strong> Supabase docs describe this as the safe default state after enabling RLS. The table goes quiet until a policy allows something.</li>
+<li><strong>The dashboard can mislead you.</strong> The table owner and roles that bypass RLS are not subject to policies, so the same query can still show rows in the SQL editor while real users see nothing.</li>
+<li><strong>The fix is a policy, not turning RLS back off.</strong> A missing policy is a sign the job is half done, not a sign RLS is broken.</li>
+</ul>
+<p></p>
+<h3>When RLS is on with a proper policy</h3>
+<p></p>
+<ul>
+<li><strong>Each user sees only their own rows.</strong> A request for another user data returns nothing, even if the request is crafted by hand.</li>
+<li><strong>Signed out visitors get only what an anon policy allows.</strong> Shared public content can still be public, on purpose, through a policy that says so.</li>
+<li><strong>Writes are checked too.</strong> Separate policies for insert, update and delete decide who can create, change or remove rows, and what values they can set.</li>
+</ul>
+<p></p>
+<p>One more role matters. The <strong>service role key</strong>, sometimes called the secret key, bypasses RLS completely by design. It is meant for trusted server work only. If that key ever ships in app code, in a mobile app, or in a public repository, RLS stops mattering because the holder can read everything anyway. We covered that wider pattern of keys sitting in code in our post on <a href="https://www.codebaiz.com/blogs/ai-generated-app-security-vulnerabilities">why AI generated app security vulnerabilities keep happening</a>.</p>
+<p></p>
+<h2>3. Why AI built apps ship with RLS off so often</h2>
+<p></p>
+<p>This is not mainly a carelessness story. It is a workflow story, and it repeats across tools.</p>
+<p></p>
+<p><strong>First, the creation path matters.</strong> In Supabase, a table created in the dashboard Table Editor gets RLS enabled for you. A table created with SQL, through the SQL editor, a migration, or another tool, does not. AI building tools usually create tables with SQL. That means the safe default the dashboard gives a human is skipped by the exact path AI tools take.</p>
+<p></p>
+<p><strong>Second, preview success hides the gap.</strong> In a preview, the builder is usually testing as one user, often with a privileged connection. Everything loads. The AI reports success because the screens work. Nobody in that loop asked the database a hostile question, such as, show me the rows that belong to someone else.</p>
+<p></p>
+<p><strong>Third, turning RLS on breaks the demo if policies are missing.</strong> Enable RLS with no policy and the app suddenly returns nothing. To an AI tool optimising for a working preview, that looks like a bug it caused. The fastest way to make the error go away is to leave RLS off or add a wide open policy that allows everything. Both make the demo work. Both leave production exposed.</p>
+<p></p>
+<p><strong>Fourth, a wide open policy looks like a policy.</strong> A rule that allows all reads for all users still counts as a policy in a list. A founder glancing at the dashboard sees policies exist and moves on. The count is not the check. The content of the rule is the check.</p>
+<p></p>
+<p>We saw the broader version of this gap, auth, database rules, payments and keys all working in preview and failing in real use, in our post on <a href="https://www.codebaiz.com/blogs/lovable-app-not-working-in-production">what breaks when a Lovable or Bolt app reaches production</a>. RLS is the database chapter of that same story, and it deserves its own deep look because the data at risk is usually the most sensitive data in the product.</p>
+<p></p>
+<h2>4. The Five Minute RLS Check</h2>
+<p></p>
+<p>This is the original check we run first on Supabase apps that come to us for review. It takes about five minutes, needs no code, and sorts your app into green, amber or red. Do it in order.</p>
+<p></p>
+<ol>
+<li><strong>List every public table and its RLS state.</strong> In the Supabase dashboard, open the SQL editor and check the pg_tables view for the public schema. The rowsecurity column tells the truth per table. True means RLS is on. False on any table that holds user data is a red.</li>
+<li><strong>List the policies on each table.</strong> A table with RLS on needs at least one policy that matches how the app should work. No policy means the app is relying on a bypass somewhere, which is an amber worth understanding. A policy that allows everyone to do everything is a red dressed as a green.</li>
+<li><strong>Test as a second real user.</strong> Create a second account, add a private record as user one, then sign in as user two and try to see it in the app. Then try the same request with the public key outside the app if your team can. Seeing another user record at any point is a red.</li>
+<li><strong>Check storage as well as tables.</strong> Supabase storage buckets use RLS policies on the storage objects table too. A private bucket with loose policies leaks files, invoices, ID photos and uploads just as quietly as a table leaks rows. Public buckets are public by design, so anything sensitive living in one is a red.</li>
+<li><strong>Find where the service key lives.</strong> Search the app code, the mobile build and any public repository for the service role or secret key. It belongs on a server you control, never in client code. Finding it in the app is a red that outranks everything above, because it bypasses RLS entirely.</li>
+</ol>
+<p></p>
+<p><strong>How to read the result:</strong> All green means your tables are locked, policies match ownership, the second user test failed to reach private data, storage follows the same rules, and the service key is server side only. One amber means RLS is on but the policy design needs a proper review before you scale. Any red means stop adding features on top of that table until it is fixed. Data that has been readable may already have been copied, and no later fix can undo a copy.</p>
+<p></p>
+<blockquote><p>One focused security pass beats months of features built on an open database. Take one or two sprints if you need them. Features can wait. A breach will not.</p></blockquote>
+<p></p>
+<h2>5. What a correct setup looks like</h2>
+<p></p>
+<p>A correct setup is not complicated. It is just deliberate. For a typical founder app it has five traits.</p>
+<p></p>
+<ul>
+<li><strong>RLS enabled on every table in the public schema.</strong> No exceptions for small tables, admin tables or tables you plan to secure later. Later is when the data is already in them.</li>
+<li><strong>One clear ownership rule per user table.</strong> Most rows carry a user ID column, and policies for select, insert, update and delete all check that column against auth.uid(). Four separate policies, one per operation, is the normal Supabase pattern.</li>
+<li><strong>Shared content is public on purpose.</strong> If a table is meant to be browsed by signed out visitors, its policy says so openly for the anon role, limited to reading. Public by policy is fine. Public by accident is not.</li>
+<li><strong>Views and helper tables get the same treatment.</strong> A locked table behind an unlocked view is still unlocked. Anything reachable through the Data API needs the same question asked of it.</li>
+<li><strong>The service key stays on the server.</strong> Admin jobs, webhooks and migrations use it in trusted places only. Client apps use the public key plus RLS. That pairing is the whole Supabase security model.</li>
+</ul>
+<p></p>
+<p>Notice what is missing from that list: expensive tools. RLS is built into Postgres and Supabase. The cost is attention, testing, and an independent pair of eyes while the app is being built, not after it is paid for.</p>
+<p></p>
+<h2>6. What to do if your check comes back red</h2>
+<p></p>
+<p>Stay calm and work in this order.</p>
+<p></p>
+<ol>
+<li><strong>Stop the exposure first.</strong> Enable RLS on the open table. Your app may return no rows until policies land. A short, planned interruption beats an open database.</li>
+<li><strong>Write the ownership policies next.</strong> Start with select for the owner, then insert, update and delete. Test each one as the second user from the check above.</li>
+<li><strong>Rotate anything that was exposed.</strong> If the service key was in client code or a public repo, rotate it. If user data was readable, assume it should be treated as exposed and get advice on what your users and your local rules require.</li>
+<li><strong>Sweep the rest of the project.</strong> Check every other table, every storage bucket, and any view. The same build process that missed one table usually missed the pattern, not just the table.</li>
+<li><strong>Add the check to your release routine.</strong> Every new table gets the five minute check before launch. This is a habit, not a project.</li>
+</ol>
+<p></p>
+<p>If the app was built for you by someone else, this is also the moment to separate the product question from the database question. A validated market and consistent distribution still matter, that is the Problem times Product times Distribution frame we use with founders. But the product leg has to be properly engineered, and an open user database means that leg is not standing yet, no matter how good the screens look.</p>
+<p></p>
+<h2>7. Frequently asked questions</h2>
+<p></p>
+<p><strong>What is supabase row level security in one sentence?</strong> It is a Postgres feature that Supabase uses to filter every request by written policies, so a user only reaches the rows those policies allow, most often only their own rows.</p>
+<p></p>
+<p><strong>Is the Supabase public key supposed to be secret?</strong> No. The anon or publishable key is designed to be public and ships inside your app. That is exactly why RLS matters. The key opens the door to the building, and RLS locks the individual rooms. The service role or secret key is the one that must never be public, because it bypasses RLS.</p>
+<p></p>
+<p><strong>My app works fine. Does that mean RLS is set up?</strong> No. An app with RLS off works fine for normal use. The failure only shows when someone requests data that is not theirs. Test as a second user before you trust it.</p>
+<p></p>
+<p><strong>If I enable RLS and my app returns no data, did I break it?</strong> That is the expected state when RLS is on and no policy exists yet. Add a policy for the access your app needs, starting with owners reading their own rows, and test again.</p>
+<p></p>
+<p><strong>Does RLS cover files in Supabase storage?</strong> Yes, storage uses policies on its objects table to control upload, download, list and delete operations. Private buckets need policies just like private tables do, and public buckets should never hold sensitive files.</p>
+<p></p>
+<p><strong>Can Code Baiz check this for me?</strong> Yes. RLS state, policies, storage and key placement are part of the database and security checks in our free app check. See the <a href="https://www.codebaiz.com/our-services/app-rescue">App Rescue and Takeover service</a> for how a takeover review works.</p>
+<p></p>
+<h2>8. Get a second pair of eyes on your database</h2>
+<p></p>
+<p>If your five minute check found a red, or if you could not finish the check because nobody on your side can say which tables hold user data, that uncertainty is itself the finding. You do not need to guess. Our <a href="https://www.codebaiz.com/free-app-check">free app check</a> includes the Supabase and database security review: RLS state per table, policy quality, storage policies, and where your keys live. You get a written verdict, fix, harden, or rebuild where that is honestly needed, before anyone quotes you build work.</p>
+<p></p>
+<p>I have reviewed too many apps where the founder paid serious money, the screens looked fine, and the entire user base was sitting behind an open door. A second pair of technical eyes is cheap. A production data incident is not.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development agency with about 20 engineers and more than 300 projects launched since 2019. We build and fix mobile and web apps, including Supabase backed products, and we set up ownership, accounts and security in the founder name from day one.</p>
+<p></p>
+</body></html>
