@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Your app is getting downloads. People sign up. Some even use it for a week or two. Then the line that matters, the upgrade to paid, barely moves. When you ask why, the room fills with opinions. The button should be bigger. The price is wrong. The copy needs work. Nobody can prove any of it, because nobody measured what users actually do on the page where money changes hands.</p>
+<p></p>
+<p><strong>TL;DR:</strong> <strong>App conversion rate optimization</strong> is not a redesign project. It is a habit: measure the flow that pays you, change one thing on the screen where users decide, measure again, and keep the winner. A real example makes the point better than any theory. When the Gym Buddy founder brought her app to us, the subscription page had been designed around what the team thought looked best. The users were not in that meeting. We tested variations of that page against real user behaviour, condensed the plan, made the monthly and yearly toggle clear with the yearly saving shown, removed a step, and gave the page one obvious Upgrade to Pro button. The result was roughly <strong>5 percent higher conversions</strong>, with no redesign and no rebuild. This post walks through what was wrong, what changed, and the Paywall Test Cycle any small team can run next.</p>
+<p></p>
+<h2>1. The page was designed in a meeting, not by users</h2>
+<p></p>
+<p>Here is the before picture, exactly as it stood when the founder brought the app to us.</p>
+<p></p>
+<ul>
+<li><strong>The free plan dominated the page.</strong> The option that makes no money took up the most space and attention, so the page quietly argued for staying free.</li>
+<li><strong>The monthly and yearly toggle was easy to miss.</strong> A user who wanted to compare prices had to hunt for the control that changed them. Many never found it.</li>
+<li><strong>There was no clear upgrade path.</strong> Nothing on the page said, in one obvious place, here is how you go Pro. A user who was ready to pay still had to work out the next step.</li>
+</ul>
+<p></p>
+<p>None of that looks broken in a design review. The page was tidy. The team liked it. That is the trap. A paywall is not a poster. It is a decision point, and the only judges who count are the users standing at it with a card in their pocket.</p>
+<p></p>
+<blockquote><p>Build, test, measure, improve. Not build, we like it, ship.</p></blockquote>
+<p></p>
+<p>That line is the whole difference. The first version is a loop that learns. The second is a guess that hardens into the product.</p>
+<p></p>
+<h2>2. What we changed, and what we did not</h2>
+<p></p>
+<p>We made several variations of the subscription page and A/B tested them, then analysed what users actually did. The changes were small on purpose.</p>
+<p></p>
+<ul>
+<li><strong>Changed the text.</strong> The words on the page were rewritten around what the user gets, tested against the original wording.</li>
+<li><strong>Changed the call to action.</strong> One clear action replaced a page with no obvious next step.</li>
+<li><strong>Changed its placement.</strong> The action moved to where a ready user would look for it, instead of where it happened to fit the layout.</li>
+<li><strong>Removed a step.</strong> Every extra step between deciding and paying leaks users. One step came out.</li>
+<li><strong>Changed the flow.</strong> The order of the page was rearranged so the decision came before the friction.</li>
+</ul>
+<p></p>
+<p>The winning version, the after picture, looked like this.</p>
+<p></p>
+<ul>
+<li><strong>The current plan was condensed.</strong> It stopped dominating the page, so the paid option finally had room to be seen.</li>
+<li><strong>The toggle was clearer, with the yearly saving shown.</strong> A user could see the choice and the reason to pick yearly in the same glance.</li>
+<li><strong>There was one obvious Upgrade to Pro button.</strong> No hunting, no second guessing about what to tap next.</li>
+</ul>
+<p></p>
+<p>Notice what is not on either list. No new brand. No new design system. No rebuilt app. The product underneath did not change at all. Only the page where the decision happens changed, and it changed based on evidence instead of taste.</p>
+<p></p>
+<h2>3. The result, stated honestly</h2>
+<p></p>
+<p>The tested page produced <strong>roughly 5 percent higher conversions</strong>.</p>
+<p></p>
+<p>We state it that way on purpose, because that is what the record supports. This post will not give you a baseline rate, a sample size, a test duration, or a significance figure for this case, because we are not going to invent precision we did not publish at the time. Roughly 5 percent is the figure from the original work, and roughly is the honest word for it.</p>
+<p></p>
+<p>What we can say plainly is why a lift like that matters. A paywall sits at the end of everything else you pay for. Your marketing, your store listing, your onboarding, and your free experience all pour users into this one page. A small percentage lift here applies to every user who arrives, every week, without you buying a single extra download. At 100,000 users, that is a huge lift from one page. Founders hunt for growth in new channels while the page they already own leaks quietly underneath them.</p>
+<p></p>
+<p>There is a wider frame we use with founders for exactly this moment. A successful product needs three things working together: a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. If any one of them is zero, the machine breaks. A weak paywall is a quiet zero hiding inside the product leg. Distribution can pour users in all year, and the machine still stalls at the last screen.</p>
+<p></p>
+<h2>4. Why most apps never run this test</h2>
+<p></p>
+<p>If the fix is this simple, why do so few teams do it? In our experience it is rarely laziness. It is missing plumbing and missing permission.</p>
+<p></p>
+<ul>
+<li><strong>No instrumentation.</strong> The team never set up analytics around the money flow, so there is no baseline and no way to judge a change. Every discussion stays an opinion contest.</li>
+<li><strong>No testing setup.</strong> Without a way to show two versions to different users, every change is a full release for everyone, which feels risky, so nothing changes.</li>
+<li><strong>No shipping shortcut.</strong> Without over the air updates, each test waits on store review, so a one day idea becomes a two week project and dies in the queue.</li>
+<li><strong>Design ownership.</strong> The page was someones work. Testing it can feel like grading it. Teams protect the page instead of improving it, and the loudest voice in the room keeps winning.</li>
+</ul>
+<p></p>
+<p>We covered the first and third problems in general terms in our post on <a href="https://www.codebaiz.com/blogs/mobile-app-mistakes">the two biggest mobile app mistakes</a>, where shipping on hunches instead of evidence is Mistake 1, and missing over the air update support is Mistake 2. This post is the worked example that post did not carry: one real page, tested properly, with a real result.</p>
+<p></p>
+<h2>5. The Paywall Test Cycle</h2>
+<p></p>
+<p>This is the repeatable cycle behind the Gym Buddy result. It is built for a small team, not a growth department. Run it in order, and run it more than once.</p>
+<p></p>
+<ol>
+<li><strong>Instrument the money flow first.</strong> Integrate a product analytics tool such as Amplitude, Mixpanel, or PostHog, and define five to ten events around the flow that pays you: button clicks, plan picker changes, paywall opens, checkout starts, and checkout completions. Five to ten clear events beat fifty vague ones. If you cannot see the flow, you cannot improve it.</li>
+<li><strong>Measure the baseline before you touch anything.</strong> Record the share of users who start the key flow, usually signup to paid upgrade, and finish it. Write the number down. Every later change is judged against this baseline, not against how the new page feels in a meeting.</li>
+<li><strong>Pick the one screen where the decision happens.</strong> For a subscription app that is the paywall. List what a ready user might trip on, using the Gym Buddy before picture as the pattern: does the free option dominate, is the price toggle easy to miss, is there one obvious upgrade action, and is there a step that can come out? Fix the screen users decide on before you polish screens they merely pass through.</li>
+<li><strong>Change, test, and let users vote.</strong> Build variations that change the text, the call to action, its placement, the flow, or a step removed, then A/B test them against the original and analyse what users actually did. Keep the discipline from the general loop: one clear change at a time, or the test teaches you nothing about which change moved the number. With a small audience, test bigger changes and give each test more time. Even slow testing beats no testing.</li>
+<li><strong>Ship the winner fast, then move to the next screen.</strong> When a variant wins, ship it to everyone. For JavaScript and asset changes, over the air updates through EAS Update or expo-updates can put the winner in front of users the same afternoon instead of waiting on store review, which typically takes 24 to 48 hours. Then record the new baseline and pick the next screen in the flow. The cycle is the product work, not a one off project.</li>
+</ol>
+<p></p>
+<p><strong>How to read your first cycle:</strong> If the paywall was never instrumented, step 1 and step 2 are the win, because you now have a baseline every future decision can use. If the baseline exists and the tested page wins, you have proof the loop works, and the argument for testing the next screen makes itself. If a test loses, that is still a win over guessing, because you learned what your users do not respond to without shipping it to everyone permanently.</p>
+<p></p>
+<blockquote><p>No redesign. No rebuild. Just testing what users actually do instead of guessing.</p></blockquote>
+<p></p>
+<h2>6. Which screens to test first, in order</h2>
+<p></p>
+<p>Founders often ask where to start, because an app has dozens of screens and a small team has one testing slot at a time. Use the 1-1-1 discipline we give early startups, one problem, one feature, one platform, and apply the same focus to testing: one screen, one change, one flow at a time, starting where the money is decided.</p>
+<p></p>
+<ul>
+<li><strong>The paywall or subscription page first.</strong> It is the closest screen to revenue, and as the Gym Buddy case shows, it is often designed on taste because it was built early and never revisited.</li>
+<li><strong>The onboarding step with the biggest drop off second.</strong> Your new baseline data will show you which step loses the most users. Test that step, not the one the team argues about loudest.</li>
+<li><strong>The checkout start third.</strong> If users open the paywall and start checkout but do not finish, the friction lives between starting and paying, and that gap is testable.</li>
+<li><strong>Everything else later.</strong> Settings pages, profile screens, and cosmetic corners can wait. They are rarely where conversion dies.</li>
+</ul>
+<p></p>
+<p>This ordering is also why this work belongs in steady maintenance rather than in a one off growth project. Our guide to <a href="https://www.codebaiz.com/blogs/app-maintenance-services">what app maintenance actually includes</a> puts monitoring and regular small releases in the standing rhythm for a reason. A test cycle needs a baseline, a release slot, and someone watching the numbers every month. That is maintenance doing its real job. The service behind it is our <a href="https://www.codebaiz.com/our-services/app-maintenance">app maintenance and support service</a>, and it is the rhythm that keeps a paywall from freezing at version one while the market moves around it.</p>
+<p></p>
+<h2>7. What not to do</h2>
+<p></p>
+<p>A short list of ways teams waste the one testing slot they have.</p>
+<p></p>
+<ul>
+<li><strong>Do not redesign the whole page and call it a test.</strong> Change the text, the call to action, its placement, the flow, or remove a step, and know which one you changed. A full redesign teaches you nothing you can repeat.</li>
+<li><strong>Do not copy another apps paywall.</strong> Their users, price, and product are not yours. Borrow the questions, not the answers.</li>
+<li><strong>Do not judge a test by screenshots in a meeting.</strong> The users were not in that meeting the first time either. Judge it by what users did.</li>
+<li><strong>Do not stop after one win.</strong> Roughly 5 percent from one page is the start of a loop, not the end of one. The next screen is waiting, and the baseline you just set makes its test cheaper to run.</li>
+<li><strong>Do not invent certainty you do not have.</strong> If your audience is small and a test is still inconclusive, say so and give it more time. A honest inconclusive beats a confident guess, because the next decision builds on it.</li>
+</ul>
+<p></p>
+<h2>8. Frequently asked questions</h2>
+<p></p>
+<p><strong>What is app conversion rate optimization in plain words?</strong> It is the practice of measuring how many users complete the flow that pays you, such as signup to paid upgrade, then running controlled tests to improve that number. It needs analytics instrumentation and an A/B testing setup. Without both, you are guessing, however good the design looks.</p>
+<p></p>
+<p><strong>Why start with the paywall?</strong> Because it is the screen where the decision to pay happens, and it is often the screen least tested. In the Gym Buddy case the free plan dominated the page, the price toggle was easy to miss, and there was no clear upgrade path. Fixing those three things, with no redesign and no rebuild, lifted conversions by roughly 5 percent.</p>
+<p></p>
+<p><strong>What should I measure before changing anything?</strong> Define five to ten events around your money flow, such as paywall opens, plan picker changes, checkout starts, and checkout completions, then record the baseline share of users who complete the key flow. That baseline is what every test is judged against.</p>
+<p></p>
+<p><strong>How big a change should a small team test?</strong> Bigger than feels comfortable. Small audiences take longer to reach confidence, so a subtle colour tweak may never produce a readable result. Test a clearer toggle, a condensed plan, a removed step, or one obvious upgrade button, and give the test time.</p>
+<p></p>
+<p><strong>Do I need a redesign to lift paywall conversion?</strong> No. The Gym Buddy result came from variations of the existing page: changed text, a changed call to action and placement, a removed step, and a changed flow. The product and the brand did not change. Testing what users do beat redesigning what the team likes.</p>
+<p></p>
+<p><strong>How fast can a winning test reach users?</strong> If the change is JavaScript or assets, over the air updates can ship it the same afternoon for React Native and Expo apps, without store review. Native code changes still need a store build and review, which typically takes 24 to 48 hours.</p>
+<p></p>
+<h2>9. Get a second pair of eyes on your funnel</h2>
+<p></p>
+<p>If upgrades are stalling and your team cannot show you the baseline, the paywall events, or the last test they ran, that is exactly what our free app check is for. Two engineers review your app, including how the key conversion flow is instrumented and where users drop off, and you get a written report on what we found and what to test first. No pitch attached to the findings.</p>
+<p></p>
+<p>You can request the check through our <a href="https://www.codebaiz.com/free-app-check">free app check page</a>. Bring your current upgrade numbers if you have them. If you do not have them, that is the first finding, and it is a fixable one.</p>
+<p></p>
+<p>We are Code Baiz, a Brooklyn, NYC app development team of about 20 engineers. We have launched more than 300 mobile and web projects since 2019, and a growing share of our work is taking over and improving apps that other teams started. We build in React Native and across mobile and web, and we set accounts, code and data up in the founder name from day one. If your app works but does not convert, we are happy to look at the page where the decision happens.</p>
+<p></p>
+</body></html>
