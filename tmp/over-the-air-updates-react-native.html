@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>It is Friday afternoon. A user finds it first, of course. The checkout screen in your app shows the wrong price, or a form rejects a valid postcode, or one screen crashes for everyone who taps a particular button. The fix itself takes your developer twenty minutes. The store release takes far longer. You build, you upload, you wait for review, then you wait again while users slowly update. A twenty minute fix can reach most users days later, and some users never update at all.</p>
+<p></p>
+<p><strong>TL;DR:</strong> <strong>Over the air updates React Native</strong> teams rely on solve exactly that gap. An OTA update replaces the JavaScript bundle and assets inside an app that is already installed, without a new store submission. It can ship bug fixes, copy changes, styling and layout fixes, and bundled images and fonts. It cannot change native code, add a native library, change a permission, or upgrade the React Native or Expo SDK. Those need a new binary and a store review. Apple and Google both allow OTA delivery of interpreted code like JavaScript inside clear limits, and both forbid using it to turn the app into something review never saw. The catch is setup. OTA only helps in an emergency if the library, the runtime version discipline and the rollout process were put in place before the emergency. This post gives you the decision split we use, the policy lines in plain words, and the setup checklist to run now, not on that Friday afternoon.</p>
+<p></p>
+<h2>1. The two layers inside every React Native app</h2>
+<p></p>
+<p>Every React Native app ships in two layers, and almost everything about OTA follows from that split.</p>
+<p></p>
+<ul>
+<li><strong>The native layer.</strong> This is the compiled binary the stores reviewed. It holds the native code, the native modules, the permissions, the app icon and splash configuration, and the runtime that runs JavaScript.</li>
+<li><strong>The JavaScript layer.</strong> This is the bundle the native layer loads and runs at launch. It holds most of your screens, your business logic, your styling, and the images and fonts your screens use.</li>
+</ul>
+<p></p>
+<p>An OTA update works on the second layer only. The binary the store reviewed stays installed and unchanged. What changes is the interpreted code and assets that the binary loads. Expo, whose EAS Update service is the most common OTA route for React Native teams today, describes it in the same plain terms: the service lets an app update its own non-native pieces, such as JavaScript, styling and images, over the air.</p>
+<p></p>
+<blockquote><p>The boundary is technical before it is legal. If a change needs new native code, no OTA tool can ship it, whatever the marketing says.</p></blockquote>
+<p></p>
+<p>Our earlier post on <a href="https://www.codebaiz.com/blogs/mobile-app-mistakes">the two biggest mobile app mistakes</a> named missing OTA support as one of the two. That post made the case in a paragraph. This post is the how, in full.</p>
+<p></p>
+<h2>2. What OTA can change, and what it cannot</h2>
+<p></p>
+<p>Founders usually ask this as one question. It is really two lists, and keeping them separate is the whole skill.</p>
+<p></p>
+<p><strong>OTA can usually ship:</strong></p>
+<p></p>
+<ul>
+<li><strong>Bug fixes in JavaScript.</strong> A crash in a screen, broken form validation, a wrong price calculation, a bad API request. This is the classic OTA case.</li>
+<li><strong>Copy and translations.</strong> Wording, labels, help text and language files that live in the JavaScript layer.</li>
+<li><strong>Styling and layout.</strong> Colours, spacing, screen layout and component arrangement, as long as no new native component is needed.</li>
+<li><strong>Bundled images and fonts.</strong> Assets the JavaScript layer references, swapped or corrected.</li>
+<li><strong>Feature flags already in the code.</strong> Turning a shipped feature on or off, when the code for both states is already inside the installed bundle.</li>
+</ul>
+<p></p>
+<p><strong>OTA can never ship:</strong></p>
+<p></p>
+<ul>
+<li><strong>Native code or a new native library.</strong> A camera module, a payments SDK, a Bluetooth library or any dependency with native iOS or Android code inside it.</li>
+<li><strong>Permission changes.</strong> A new request for camera, location or notifications, and the usage wording that goes with it, lives in the native build.</li>
+<li><strong>SDK or framework upgrades.</strong> A new React Native or Expo SDK version changes the native runtime itself.</li>
+<li><strong>Build time settings.</strong> App icon, splash screen, bundle identity and entitlements are set when the binary is built.</li>
+</ul>
+<p></p>
+<p>The dangerous middle ground is a JavaScript change that assumes a native capability the installed binary does not have. Ship JavaScript that calls a native module an older binary does not contain, and the app does not politely refuse. It crashes. That is why the runtime version, covered in section 5, matters more than any other single setting.</p>
+<p></p>
+<h2>3. The OTA Decision Split: five questions before you ship</h2>
+<p></p>
+<p>This is the test we run before any planned change goes out either way. Ask the five questions in order. The first no usually decides the route.</p>
+<p></p>
+<ol>
+<li><strong>Does the change touch native code, a native dependency, a permission or an SDK version?</strong> If yes, it is a store build. Stop here.</li>
+<li><strong>Is every line of the change inside the JavaScript bundle or its bundled assets?</strong> If you are not sure, have an engineer confirm it in writing. Guessing here is how crashes ship.</li>
+<li><strong>Does the change fix or improve what the app already does, rather than add a new feature or change what the app is for?</strong> If it adds a feature or changes the purpose, it belongs in a store submission, for policy reasons covered next, even if it is technically JavaScript only.</li>
+<li><strong>Was the change tested against the exact runtime version it will land on?</strong> An update built for one native layer must never reach a different one.</li>
+<li><strong>Can you roll it back in minutes if it misbehaves?</strong> If there is no tested rollback, the update is not ready, however urgent the fix feels.</li>
+</ol>
+<p></p>
+<p><strong>How to read the split:</strong> Five clean yes answers on questions 2 to 5, with a no on question 1, means OTA safe. A yes on question 1 means store build. A shaky answer on question 3 means policy risk, and the safe route is a store submission. A shaky answer on question 4 or 5 means fix your setup first, then ship.</p>
+<p></p>
+<h2>4. The store policy lines, in plain words</h2>
+<p></p>
+<p>Neither store uses the phrase over the air in its rules, which is why founders get quoted the wrong clauses. Here is what the actual documents say, checked against Apple and Google&#x27;s own pages on the day this post was written.</p>
+<p></p>
+<p><strong>Apple.</strong> App Store Review Guideline 2.5.2 says apps should be self contained in their bundles and may not download, install or execute code which introduces or changes features or functionality of the app. The Apple Developer Program License Agreement adds the carve out that makes OTA possible: interpreted code may be downloaded, as long as it does not change the primary purpose of the app, does not create a store or storefront for other code, and does not bypass signing, sandbox or other security features of the operating system. Read together, the practical line is simple. Fixing the JavaScript your reviewed app already runs is allowed. Turning the app into something the reviewer did not see is not.</p>
+<p></p>
+<p><strong>Google.</strong> Google Play&#x27;s Device and Network Abuse policy says an app distributed via Google Play may not modify, replace or update itself using any method other than Google Play&#x27;s update mechanism, and may not download executable code such as dex, JAR or .so files from a source other than Google Play. The same policy then states the exception directly: the restriction does not apply to code that runs in a virtual machine or an interpreter, such as JavaScript. It adds that apps using interpreted languages loaded at run time must not allow potential violations of Google Play policies. In plain words, native code only comes from Play, JavaScript can be updated, and whatever you push still has to obey every Play policy.</p>
+<p></p>
+<p>Two practical conclusions follow for founders.</p>
+<p></p>
+<ul>
+<li><strong>A fix is the safe case on both stores.</strong> Bug fixes, performance improvements, copy and asset corrections sit comfortably inside both sets of rules.</li>
+<li><strong>A new feature is the risky case, especially on Apple.</strong> If the change would need explaining to a reviewer in a store submission, it should go through a store submission. Using OTA to quietly add what review never saw is the pattern that gets apps removed.</li>
+</ul>
+<p></p>
+<blockquote><p>OTA is not a way around review. It is a faster lane for the changes review was never the bottleneck for, the fixes inside the app review already approved.</p></blockquote>
+<p></p>
+<h2>5. The setup you need before an emergency</h2>
+<p></p>
+<p>OTA fails founders in one predictable way. The team tries to add it during the emergency, discovers it has to ship inside a store build first, and gains nothing for the problem in front of them. The library that receives updates must already be inside the installed binary. Set these five pieces up while nothing is on fire.</p>
+<p></p>
+<ol>
+<li><strong>Install and configure the update library in a normal store release.</strong> For Expo projects that is the expo-updates library with EAS Update configured, including your update URL and channel setup. Bare React Native projects need the same library installed and configured. This step is itself a store build, which is exactly why it cannot wait.</li>
+<li><strong>Set a runtime version policy and respect it.</strong> Every build carries a runtime version that describes its native layer, and every update declares which runtime version it targets. The app only accepts updates whose runtime version matches its own. Bump the runtime version every time native code changes, without exception, or use a fingerprint based policy that changes automatically when the native layer changes.</li>
+<li><strong>Separate your channels.</strong> Keep at least a preview channel for internal testing and a production channel for users. Test every update on preview devices running the real production binary before it reaches the production channel.</li>
+<li><strong>Use staged rollout and keep rollback ready.</strong> Publish to a percentage of users first where your setup supports it, watch crash and error reporting, then widen. Keep the previous good update ready to republish. Rollback is not a feature you admire, it is the move you make at midnight, so practise it once in calm conditions.</li>
+<li><strong>Protect the publish button like a signing key.</strong> Whoever can publish an OTA update can change the code running on every user&#x27;s phone, with no store review in between. Limit publishing access, keep tokens and signing keys out of source code, use code signing for updates where your service offers it, and treat a publishing credential leak with the same urgency as a leaked store password.</li>
+</ol>
+<p></p>
+<p>This is ordinary release discipline, the same kind our <a href="https://www.codebaiz.com/blogs/app-maintenance-services">app maintenance guide</a> describes for store releases, applied to a faster channel. Speed without discipline is just a faster way to ship a second bug on top of the first.</p>
+<p></p>
+<h2>6. Where OTA fits in a healthy release rhythm</h2>
+<p></p>
+<p>OTA does not replace store releases. It sits between them.</p>
+<p></p>
+<ul>
+<li><strong>Store releases carry the big changes.</strong> New features, native work, permission changes, SDK upgrades and anything you want reviewers and users to see as a new version.</li>
+<li><strong>OTA carries the corrections.</strong> The typo, the broken validation, the wrong price, the layout that broke on one screen size, the translation that shipped with an error.</li>
+<li><strong>Server side content needs neither.</strong> Prices, articles and data your app loads from your own backend already update the moment you change them on the server. Do not build an OTA update for a content problem.</li>
+</ul>
+<p></p>
+<p>There is a product lesson in this rhythm, and it is one we see across the products we work on. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. OTA belongs squarely in the middle leg. It is part of what properly engineered means in practice: when real users find a real problem, a well built product can be corrected the same day, instead of losing those users while a fix waits in a queue. Reliability is boring, and it is what users remember. A founder whose app fixes itself overnight looks dependable. A founder whose known bug sits live for a week looks careless, even when the delay was the store&#x27;s, not theirs.</p>
+<p></p>
+<p>Keep each OTA update to one problem, one fix, one runtime version. That discipline is the release version of the 1-1-1 rule we teach early founders for scope. One clear change per update means a failure points at its own cause, and a rollback undoes one known thing, not a bundle of guesses.</p>
+<p></p>
+<h2>7. What OTA cannot rescue</h2>
+<p></p>
+<p>Honesty about the limits matters, because OTA is sometimes sold as insurance it is not.</p>
+<p></p>
+<ul>
+<li><strong>It cannot fix a native crash.</strong> If the crash lives in native code, the fix is a store build, however urgent it is.</li>
+<li><strong>It cannot help users on very old binaries if your setup has moved on.</strong> Updates only reach builds whose runtime version matches. Users who never update the app itself eventually fall outside the OTA net, which is one more reason to keep store releases regular.</li>
+<li><strong>It cannot fix a backend problem.</strong> A broken API, a bad database migration or a down service needs a server fix. OTA changes the app, not the system behind it.</li>
+<li><strong>It does not remove the need for testing.</strong> An untested OTA update reaches every user faster than an untested store release does. The speed cuts both ways.</li>
+</ul>
+<p></p>
+<p>If your app has no OTA setup today, the honest summary is this: you are one bad Friday afternoon away from learning why it matters, and the setup itself needs one planned store release, done calmly. Our <a href="https://www.codebaiz.com/our-services/react-native-app-development">React Native app development service</a> page describes how we build and maintain React Native apps, and OTA readiness is part of that standard setup, not an extra.</p>
+<p></p>
+<h2>8. Frequently asked questions</h2>
+<p></p>
+<p><strong>Are over the air updates React Native apps use actually allowed by Apple and Google?</strong> Yes, within limits. Both stores allow delivery of interpreted code such as JavaScript. Apple Guideline 2.5.2 and its license agreement forbid code that changes the app&#x27;s features or primary purpose. Google Play forbids downloading native executable code from outside Play, and expressly exempts code running in a virtual machine or interpreter, while requiring that the updated code still follow Play policies.</p>
+<p></p>
+<p><strong>How fast does an OTA update reach users?</strong> An update is published in minutes and is typically picked up when a user next launches the app, depending on your configuration. We make no guaranteed time promise, because device, network and configuration all vary. It is still a different world from a store review plus a user controlled update.</p>
+<p></p>
+<p><strong>Do users have to do anything to receive an OTA update?</strong> No. That is the point. The app checks for, downloads and applies the update itself, usually at launch. The user just opens the fixed app.</p>
+<p></p>
+<p><strong>What is a runtime version, in one sentence?</strong> It is the label that ties an update to the exact native layer it was built for, so JavaScript is only ever delivered to binaries that can run it safely.</p>
+<p></p>
+<p><strong>Can OTA add a new feature if it is only JavaScript?</strong> Technically the bundle can carry it. On policy, do not. A feature that changes what the app does belongs in a store submission, especially on Apple. Use OTA for fixes and improvements inside the app review already approved.</p>
+<p></p>
+<p><strong>What does OTA setup cost?</strong> The update library itself is part of a normal React Native build, and managed update services price by usage, which we do not quote here because plans change. The real cost is one planned store release to install the setup properly, plus the release discipline in section 5. Ongoing app care, including release management, sits inside maintenance, which we publish at <strong>15 to 20 percent of the original build cost per year</strong> on our <a href="https://www.codebaiz.com/our-services/app-maintenance">app maintenance service</a> page.</p>
+<p></p>
+<p><strong>Our app was built by another team. Can OTA still be added?</strong> Usually yes, in the next store release, provided the codebase is in reasonable shape. If nobody is sure what state the native layer is in, that question comes first, and a short technical check answers it before any release is planned.</p>
+<p></p>
+<h2>9. Not sure whether your app could ship a fix today?</h2>
+<p></p>
+<p>Ask your team one question this week: if the checkout broke at 4pm on Friday, how many days until most users run the fix? If the honest answer is measured in days, your app is missing a standard piece of engineering, and the time to add it is before you need it.</p>
+<p></p>
+<p>Our free app check looks at exactly this kind of readiness. Two engineers review your app, including how releases and updates are set up, and you get a written report in two to three days with what we found and what we would fix first. No pitch attached. If OTA is missing, we will show you what adding it involves for your specific build. If your setup is already sound, the report will say so, and you will have that in writing.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development agency with about 20 engineers and more than 300 projects launched since 2019. We build and rescue mobile and web apps, most of them in React Native, for founders who need the product to simply work, and keep working, week after week. Reliability is the product we actually sell. The code is how we deliver it.</p>
+<p></p>
+</body></html>
