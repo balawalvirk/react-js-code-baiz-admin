@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Your app works. Users sign in, pay, book, order, whatever your product does, and nothing on the screen tells you that the ground underneath it has moved. Then a developer, or a library update, or a failed build, mentions a phrase you have never had to care about: the New Architecture. Someone says your app is still on the legacy bridge. Someone else says the bridge is gone. You are a founder, not a React Native engineer, and you now have to decide whether this is urgent, expensive, or even real.</p>
+<p></p>
+<p>It is real, and the short answer has changed in the last year. A <strong>react native new architecture migration</strong> used to be a choice you could schedule when it suited you. It is not a choice anymore. The React Native team made the New Architecture the default in version 0.76 in October 2024. In October 2025, version 0.82 became the first release that runs entirely on the New Architecture. If you try to turn it off in 0.82 or later, the setting is ignored and your app runs on the New Architecture anyway. Every upgrade path your app will ever take from here runs through this migration. The only real questions left are whether your app is ready, what will break when you move, and whether you upgrade in place or treat this as the moment to rebuild.</p>
+<p></p>
+<p><strong>TL;DR:</strong> If your app is on React Native 0.81 or earlier, or Expo SDK 54 or earlier, it can still run on the Legacy Architecture, and those are the last versions that allow it. Version 0.82 and later, and every Expo SDK after 54, run only on the New Architecture. The safe route the React Native team itself recommends is to move to 0.81 or SDK 54 first, turn the New Architecture on there, test everything, and only then keep upgrading. What breaks is rarely your own screens. It is older libraries and custom native modules that were built for the old bridge. Most healthy apps upgrade in place. A rebuild is only the right answer when the foundations were already wrong, and this post gives you a five step Bridge Side Check to tell which situation you are in before anyone quotes you anything.</p>
+<p></p>
+<h2>1. What actually changed, in plain words</h2>
+<p></p>
+<p>In the old architecture, your JavaScript code and the native parts of your phone talked to each other through a bridge. Every tap, every data call and every screen update was packaged up, sent across that bridge in a queue, and unpacked on the other side. It worked, and millions of apps shipped on it. It also had a cost. The bridge was asynchronous, which means JavaScript could not simply ask the native side a question and wait for the answer in the same moment. With frequent updates or large amounts of data, that queue became a bottleneck you could feel as jank, slow startup and interactions that lagged behind a user&#x27;s finger.</p>
+<p></p>
+<p>The New Architecture removes the bridge and replaces it with three pieces your developer will name, so here is what each one means for you:</p>
+<p></p>
+<ul>
+<li><strong>JSI, the JavaScript Interface.</strong> JavaScript can now hold a direct reference to native code and call it immediately, without packaging everything into a queue. In plain terms, the two sides of your app now have a conversation instead of exchanging letters.</li>
+<li><strong>Fabric, the new renderer.</strong> This is the system that draws your screens. It is shared across iOS and Android in a way the old renderer was not, and it supports modern React features properly, including Suspense, Transitions and automatic batching.</li>
+<li><strong>TurboModules, the new native module system.</strong> Native features, such as the camera, location or payments hardware, load only when your app actually uses them, instead of all loading at startup whether they are needed or not. That is part of why startup gets faster.</li>
+</ul>
+<p></p>
+<p>You do not need to remember the names. You need to remember the consequence. The old way of connecting JavaScript to native code is being deleted from React Native, release by release. The official 0.82 announcement says it plainly: in future versions the team will remove the remaining Legacy Architecture code to reduce install size and streamline the codebase. Later releases have done exactly that. An app that stays on the legacy side is not standing still. It is standing on ground that is being removed.</p>
+<p></p>
+<blockquote><p>The app works is not a technical review, and it is not a migration plan either. An app can work perfectly today on a foundation its own framework no longer supports.</p></blockquote>
+<p></p>
+<h2>2. The timeline that matters, checked today</h2>
+<p></p>
+<p>Founders get quoted scary and conflicting dates on topics like this, so here are only the dates the React Native team states in its own release posts, rechecked on the morning this post was written.</p>
+<p></p>
+<ul>
+<li><strong>October 2024, version 0.76.</strong> The New Architecture becomes the default for new projects and is declared ready for production. Existing apps can still opt out.</li>
+<li><strong>Version 0.80.</strong> The Legacy Architecture is frozen. It gets no new features and no new fixes, and it is no longer the focus of release testing.</li>
+<li><strong>August and September 2025, version 0.81 and Expo SDK 54.</strong> These are the last versions that allow the Legacy Architecture at all. This fact matters more than any other in this post, because it defines the safe migration route in section 5.</li>
+<li><strong>October 2025, version 0.82.</strong> The first release that runs entirely on the New Architecture. The opt out flags, newArchEnabled on Android and the equivalent pod setting on iOS, are ignored. Your app runs on the New Architecture whether you planned it or not.</li>
+<li><strong>December 2026, version 0.89.</strong> The current stable release at the time of writing, released on 9 December 2026. For Expo teams, SDK 58 ships React Native 0.88 and the Expo SDK reference lists SDK 59 against React Native 0.89. Either way, every current version is New Architecture only.</li>
+</ul>
+<p></p>
+<p>Read that timeline as a founder, not an engineer. If your app is several versions behind, you are not one upgrade away from current. You are several upgrades away, and one of those upgrades changes the foundation itself. That is why this work deserves a plan and a proper test pass, instead of being squeezed into a Friday afternoon release.</p>
+<p></p>
+<h2>3. How to tell which side of the bridge your app is on</h2>
+<p></p>
+<p>You cannot see the architecture from the app icon, the store listing or the home screen. Two apps can look identical and run on different foundations. You tell from the project, not the product. Ask whoever maintains your app these questions, or ask us to check. The answers take an experienced engineer minutes, not days.</p>
+<p></p>
+<ul>
+<li><strong>What React Native version are you on?</strong> Version 0.82 or later means you are already on the New Architecture, like it or not. Version 0.76 to 0.81 means the New Architecture is the default but your app may still be opted out. Anything older means the old bridge is almost certainly how your app runs.</li>
+<li><strong>What Expo SDK version, if you use Expo?</strong> SDK 54 is the last version with legacy support. Later SDKs assume the New Architecture, and the newArchEnabled option itself was removed from the Expo configuration in SDK 55.</li>
+<li><strong>Is the New Architecture actually turned on?</strong> On the last dual versions, a project can carry a flag that keeps it on the legacy side. The version number alone does not settle it. The flag and a real device test settle it.</li>
+<li><strong>Which libraries does the app depend on?</strong> This is the question that decides how hard your migration is, and it gets its own section next.</li>
+</ul>
+<p></p>
+<p>If nobody can answer the first question quickly, treat that as information. A team that cannot tell you your framework version is a team that has not been maintaining the foundation, and the migration will likely surface more than the architecture.</p>
+<p></p>
+<h2>4. What actually breaks</h2>
+<p></p>
+<p>Founders imagine a migration breaking screens. Screens are usually fine. Your own JavaScript and React code mostly carries across, because the New Architecture was built for gradual migration and ships with an interoperability layer that lets many older libraries keep running while you move. What breaks sits underneath your screens, in the parts of the app you never see.</p>
+<p></p>
+<ul>
+<li><strong>Old libraries that were never updated.</strong> A library written only for the bridge, whose maintainer stopped updating it, is the single most common blocker. The fix is an updated version if one exists, a replacement library if one does not, or, in the worst case, writing that small piece yourselves. You find these by inventory, not by surprise, which is why the check in the next section lists every dependency before any upgrade starts.</li>
+<li><strong>Custom native modules.</strong> If a previous team wrote native code specifically for your app, a scanner, a payment terminal, a Bluetooth device, an unusual media feature, that code was written against the old module system. It needs to be moved to the TurboModule way of working. This is real engineering, scoped per module, and it is the part of a migration quote that varies most honestly between apps.</li>
+<li><strong>Libraries that half work.</strong> The dangerous category is not the library that fails loudly on day one. It is the one that runs through the interoperability layer, passes a quick smoke test, and misbehaves under real use. This is why a migration is not finished when the app builds. It is finished when the core flows have been exercised on real devices, on both platforms, by someone testing on purpose.</li>
+<li><strong>Build and tooling surprises.</strong> Older build setups, pinned tool versions and forgotten configuration surface during any multi version jump. None of it is glamorous. All of it is normal, and a good migration plan budgets time for it instead of pretending the version bump is the whole job.</li>
+</ul>
+<p></p>
+<p>What does not break is just as important, because fear sells rebuilds. Your data does not move. Your backend does not change. Your users, your store listings and your accounts are untouched. This is a foundation change inside the app binary, not a product relaunch, and anyone who quotes it as a relaunch should be asked why, in writing.</p>
+<p></p>
+<h2>5. The Bridge Side Check: five steps before anyone quotes you</h2>
+<p></p>
+<p>Run these five steps in order. Together they tell you which side of the bridge your app is on, how hard the move will be, and whether upgrade in place or rebuild is the honest recommendation. Each step ends with a simple read.</p>
+<p></p>
+<ol>
+<li><strong>Name your versions.</strong> Write down the React Native version and, if it applies, the Expo SDK version, from the project files, not from memory. <strong>Green:</strong> 0.82 or later, or SDK 55 or later, you are already on the New Architecture and this check becomes a health check. <strong>Amber:</strong> 0.76 to 0.81, or SDK 52 to 54, you are on the last dual ground and can migrate in a controlled way. <strong>Red:</strong> older than that, you have a multi version climb before the architecture move itself, and it should be planned as such.</li>
+<li><strong>Read the flags.</strong> Check whether the New Architecture is enabled or explicitly disabled in the Android and iOS configuration, and in the Expo configuration if there is one. <strong>Green:</strong> enabled, and the app has been tested that way. <strong>Amber:</strong> the flag exists but nobody is sure the app was ever run with it on. <strong>Red:</strong> disabled, or nobody can find where it is set.</li>
+<li><strong>Inventory the libraries.</strong> List every third party library the app depends on and mark each one as New Architecture ready, running through the interoperability layer, or legacy only. <strong>Green:</strong> everything is ready or cleanly interoperable. <strong>Amber:</strong> a few libraries need updates or replacements, all of which exist. <strong>Red:</strong> a core flow depends on a legacy only library with no maintained replacement.</li>
+<li><strong>Inventory the custom native code.</strong> List every piece of native code written just for your app, and who wrote it and whether they are still reachable. <strong>Green:</strong> none, or a small amount that is documented. <strong>Amber:</strong> some exists and is understood by the current team. <strong>Red:</strong> critical native code exists that nobody on the current team has ever read.</li>
+<li><strong>Test the foundation, not just the app.</strong> Step back from the migration and ask the older question. Are the framework choices, the architecture, the security foundations and the organisation of the code sound, the same test we use for any <a href="https://www.codebaiz.com/blogs/rebuild-vs-refactor-app">rebuild vs refactor</a> decision? <strong>Green:</strong> the foundations are right and only the architecture layer is old. <strong>Amber:</strong> the foundations are mostly right with named weak spots. <strong>Red:</strong> the foundations were wrong before this migration arrived, in which case the migration is not your real problem, it is just the event that revealed it.</li>
+</ol>
+<p></p>
+<p><strong>How to read the results:</strong> Mostly green and amber means upgrade in place, in the order the next section describes. A red on step 3 or 4 means plan carefully and scope the library or native work before committing to a timeline. A red on step 5 is the only result that points at a rebuild, and it points there because of the foundation, not because of the New Architecture itself.</p>
+<p></p>
+<h2>6. Upgrade in place or rebuild: the honest split</h2>
+<p></p>
+<p>Most apps should upgrade in place, following the route the React Native team itself recommends in the 0.82 announcement. Move first to React Native 0.81, or Expo SDK 54 if you are on Expo. Turn the New Architecture on there, while the legacy side still exists as a safety net. Test the whole app properly. Then keep upgrading to a current version, where the New Architecture is simply how things work. Splitting the move this way means that when something breaks, you know whether the version jump or the architecture change caused it. Jumping straight from an old version to the newest one mixes both, and debugging a mixed failure costs more than the staged route ever will.</p>
+<p></p>
+<p><strong>Upgrade in place is right when:</strong></p>
+<p></p>
+<ul>
+<li><strong>The foundations pass the test in step 5.</strong> Sound architecture, organised code, security basics in place.</li>
+<li><strong>The library inventory is green or amber.</strong> Updates or replacements exist for everything important.</li>
+<li><strong>Custom native code is limited or understood.</strong> What exists can be moved module by module.</li>
+<li><strong>The product itself is not changing.</strong> You want the same app, on a supported foundation, not a different product.</li>
+</ul>
+<p></p>
+<p><strong>A rebuild enters the conversation when:</strong></p>
+<p></p>
+<ul>
+<li><strong>The foundations were already failing.</strong> Wrong architecture choices, security problems, or code so disorganised that every change breaks something else. Our post on the <a href="https://www.codebaiz.com/blogs/signs-of-a-badly-built-app">signs of a badly built app</a> lists the symptoms a founder can spot without reading code.</li>
+<li><strong>The migration inventory is red in several places at once.</strong> Dead libraries on core flows plus unread custom native code plus an old version is sometimes a codebase telling you, in three ways, that it has reached its limit.</li>
+<li><strong>You were already planning a different product.</strong> A rebuild done side by side, with the old app alive while the new one is built, is a legitimate route we have used before, and our <a href="https://www.codebaiz.com/blogs/rebuild-vs-refactor-app">rebuild vs refactor</a> post walks through real examples. It takes extra resources and it should be chosen for product reasons, not out of migration panic.</li>
+</ul>
+<p></p>
+<p>Notice what is not on the rebuild list: the New Architecture itself. A framework migration, on a healthy codebase, is maintenance at a larger scale. It belongs in the same mental budget as the store and OS updates your app already needs every year, which our guide to <a href="https://www.codebaiz.com/blogs/app-maintenance-services">what app maintenance actually includes</a> covers in full. Teams that keep up with versions in small steps rarely face a cliff like this one. Teams that skip years of updates meet several cliffs at once, and the bill looks like a rebuild even when the right answer is a disciplined catch up.</p>
+<p></p>
+<h2>7. What the migration costs, honestly</h2>
+<p></p>
+<p>Code Baiz publishes no fixed price for a New Architecture migration, and you should be suspicious of anyone who quotes one before running the inventory in section 5. The cost is driven almost entirely by what that inventory finds:</p>
+<p></p>
+<ul>
+<li><strong>The version distance.</strong> Moving from 0.81 is a small job. Moving from a version several years old is a chain of upgrades, each with its own fixes, before the architecture work even starts.</li>
+<li><strong>The library count and condition.</strong> Every legacy only library is an update, a replacement, or a small rewrite. Ten healthy libraries and fifty tired ones are different projects wearing the same name.</li>
+<li><strong>The custom native code.</strong> Each custom module is its own scoped piece of engineering. This is where honest quotes differ most, because this is where apps differ most.</li>
+<li><strong>The testing load.</strong> A migration is only done when payments, sign in, notifications, deep links and your core flows have been verified on real devices on both platforms. Testing is not an optional line you can cut to make the quote smaller. It is the part that makes the migration true.</li>
+</ul>
+<p></p>
+<p>For context, the work sits inside the same published bands as the rest of our engineering. A simpler app starts <strong>from $25,000</strong> to build, a production grade app runs <strong>$60,000 to $120,000 or more</strong>, and ongoing maintenance runs <strong>15 to 20 percent of the build cost per year</strong>, all on our <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost</a> page. A migration on a healthy, reasonably current app is a fraction of a rebuild, and that gap is exactly why the upgrade in place route matters. A rebuild, when the foundation test genuinely calls for one, is priced as what it is, a production grade build, and our <a href="https://www.codebaiz.com/our-services/react-native-app-development">React Native app development</a> page sets out how we approach that work. Anyone quoting you should show you the inventory behind the number. If the number arrives before the inventory, it is a guess, and guesses get repriced mid project.</p>
+<p></p>
+<p>There is a product point underneath the engineering one, and it is the same one we make on every foundation decision. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. This migration is the properly engineered leg, asking for its turn. An app stuck on unsupported versions slowly loses the ability to ship the other two legs at all, because every new feature, every store requirement and every library update assumes the current foundation. And keep the migration itself focused the way the 1-1-1 rule keeps a first version focused: one problem, the architecture, solved properly, on the platforms you actually ship. Do not let a foundation project quietly become a redesign, a feature spree and a rebrand at the same time. That is how a maintenance job becomes a six month programme.</p>
+<p></p>
+<h2>8. Frequently asked questions</h2>
+<p></p>
+<p><strong>Does every React Native app have to migrate to the New Architecture?</strong> Yes, in effect. Since version 0.82 in October 2025, React Native runs only on the New Architecture, and the legacy opt out settings are ignored. An app can stay on an old version for a while, but it cannot upgrade, adopt current libraries, or meet future store and OS requirements without crossing this migration eventually.</p>
+<p></p>
+<p><strong>How do I know if my app is already on the New Architecture?</strong> Check the versions first. React Native 0.82 or later, or Expo SDK 55 or later, means New Architecture only. On 0.76 to 0.81, or SDK 52 to 54, check whether it was explicitly enabled and tested. The Bridge Side Check in this post walks through all five checks in order.</p>
+<p></p>
+<p><strong>What breaks most often in a react native new architecture migration?</strong> Older third party libraries that were never updated for the New Architecture, and custom native modules written for the old bridge based module system. Your own screens and your backend usually carry across. The risk case is a library that runs through the interoperability layer and misbehaves under real use, which is why a full device test pass matters.</p>
+<p></p>
+<p><strong>Should I upgrade in place or rebuild?</strong> Upgrade in place if the foundations are sound, which is most healthy apps. The recommended route is to move to 0.81 or Expo SDK 54 first, enable the New Architecture there, test fully, then continue upgrading. Rebuild only when the foundation test fails for reasons that existed before this migration, such as wrong architecture choices or serious security problems.</p>
+<p></p>
+<p><strong>Can my app stay on its current old version instead?</strong> For a while, nothing forces an update on a specific day. The cost arrives gradually. The Legacy Architecture is frozen, with no new features or fixes, its code is being removed from current releases, libraries stop supporting old versions, and store and OS requirements keep moving. Staying still is a decision to make the eventual migration bigger.</p>
+<p></p>
+<p><strong>What does the migration cost?</strong> There is no honest fixed price before an inventory. Cost is driven by how many versions behind you are, how many libraries need updating or replacing, how much custom native code exists, and the testing load. On a healthy, reasonably current app it is a fraction of a rebuild. Ask any team quoting you to show the library and native code inventory behind their number.</p>
+<p></p>
+<p><strong>Does Expo change the answer?</strong> Only the version names. Expo SDK 54 is the last SDK with legacy support, matching React Native 0.81. The same staged route applies: get to SDK 54, enable the New Architecture, test, then move to a current SDK such as 58, which ships React Native 0.88.</p>
+<p></p>
+<h2>9. Not sure which side of the bridge your app is on?</h2>
+<p></p>
+<p>That is a five minute question for an engineer with access to the project, and a very expensive question to leave unanswered while versions move on. Run the Bridge Side Check with whoever maintains your app. If nobody can answer step 1, or the inventory steps have never been done, get an independent read before you commission any upgrade or rebuild quote.</p>
+<p></p>
+<p>Our free app check covers exactly this kind of foundation question. Two engineers review your app and its codebase setup and give you a written report in two to three days, covering what we found and what we would do first. If your app turns out to need the migration, or a deeper rescue, our <a href="https://www.codebaiz.com/our-services/mobile-app-development">mobile app development</a> team will scope it from the inventory, not from a guess, and tell you plainly whether upgrade in place or rebuild is the honest route for your product.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development agency with about 20 engineers and more than 300 projects launched since 2019. We build and rescue mobile and web apps, most of them in React Native, for founders who need the product to simply work, and keep working, week after week. Reliability is the product we actually sell. The code is how we deliver it.</p>
+<p></p>
+</body></html>
