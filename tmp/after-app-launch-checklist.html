@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Your app is live. The store listing is up, the first downloads are coming in, and within 48 hours you will have a list of things you want to change. Some of them will be real problems. Most of them will be noise. The founders who get the first quarter right are not the ones who work the hardest in week one. They are the ones who fix, measure and improve in the right order, and ignore everything else on purpose.</p>
+<p></p>
+<p>That order is what this <strong>after app launch checklist</strong> is for. It is not a list of everything you could do after launch. It is a rhythm for the first 90 days, split into three phases, with a clear answer in each phase to three questions. What do we fix now? What do we measure before we touch anything? And what do we deliberately ignore until the data earns it a place on the list?</p>
+<p></p>
+<p><strong>TL;DR:</strong> Weeks 1 to 2 are for stability only. Fix crashes, broken sign ups and payment failures, reply to every review, and change nothing else. Weeks 3 to 6 are for measurement. Watch the funnel from install to first key action to paying customer, talk to real users, and resist redesigns. Weeks 7 to 12 are for one improvement at a time, tested against the baseline you measured. Anything that is not a crash, a broken core flow or a measured funnel problem waits until day 90. Maintenance at <strong>15 to 20 percent of the build cost per year</strong> is the standing budget that makes this rhythm possible.</p>
+<p></p>
+<h2>1. Why the first 90 days go wrong</h2>
+<p></p>
+<p>Most post launch damage is self inflicted, and it follows a pattern we see again and again.</p>
+<p></p>
+<ul>
+<li><strong>The founder reacts to the loudest voice.</strong> One angry review or one vocal user triggers a rebuild of a flow that hundreds of quiet users were using fine.</li>
+<li><strong>The team ships features instead of fixes.</strong> New features feel like progress. In the first month, stability is progress, and every new feature is a new place for something to break before you understand the old ones.</li>
+<li><strong>Nobody can tell signal from noise yet.</strong> With small numbers, every metric swings wildly day to day. A conversion rate built on 40 users is not a rate. It is a coin toss with a chart attached.</li>
+<li><strong>The feedback list becomes the roadmap.</strong> Requests arrive unsorted, so the team builds what was asked for most recently instead of what the funnel data says is costing users.</li>
+</ul>
+<p></p>
+<p>Underneath all four is the same mistake. Treating launch as the end of the build, when it is actually the start of the evidence. Before launch, every decision was an opinion, yours, ours, a designer&#x27;s. After launch, for the first time, you have behaviour. The first 90 days are for collecting that behaviour carefully before you spend serious money acting on it.</p>
+<p></p>
+<blockquote><p>Launch does not tell you what to build next. Launch gives you the first honest data you have ever had about what you already built. Spend the first quarter reading it before you rewrite anything.</p></blockquote>
+<p></p>
+<h2>2. Weeks 1 to 2: fix stability, nothing else</h2>
+<p></p>
+<p>The first two weeks have one job. Make sure the app works for the people who showed up. Your early users are your most forgiving users and your most valuable ones. They came first, they will tell you the truth, and they will leave quietly if the basics fail them.</p>
+<p></p>
+<p><strong>Fix in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>Crashes, starting with the most frequent.</strong> One crash that hits every twentieth user matters more than five rare ones. Sort by how many users each crash touches, not by which one looks scariest in the log.</li>
+<li><strong>Broken core flows.</strong> Sign up, sign in, the one main action your app exists for, and payment if you charge. If a new user cannot finish the core loop, nothing else on your list matters until that is fixed.</li>
+<li><strong>Wrong content and dead ends.</strong> Broken links, empty screens with no explanation, prices or details that are wrong. Small, embarrassing, and cheap to fix while trust is still being decided.</li>
+</ul>
+<p></p>
+<p><strong>Measure in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>Crash free sessions, daily.</strong> This is the one number to watch in week one. It tells you whether the app is stable enough to learn from at all.</li>
+<li><strong>Store reviews, all of them.</strong> Reply to every review in the first two weeks, good and bad. A fast, human reply to a one star review does more for your rating than any fix you ship quietly, and the review text itself is your first bug report written by a stranger.</li>
+</ul>
+<p></p>
+<p><strong>Ignore in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>Feature requests.</strong> Write them down, thank the person, build none of them. A request list started on day three is a wish list, not evidence.</li>
+<li><strong>Redesign urges.</strong> The onboarding screen you now hate has been seen by almost nobody. You do not have the data to improve it yet, only the anxiety to change it.</li>
+<li><strong>Competitor moves.</strong> What a rival shipped this week is irrelevant to whether your sign up flow works.</li>
+</ul>
+<p></p>
+<p>Ship fixes in small, regular releases during this phase rather than saving them up. If your app supports <a href="https://www.codebaiz.com/blogs/over-the-air-updates-react-native">over the air updates</a>, use them for the fixes they can carry, and keep store releases for anything that touches native code. And if a fix gets rejected by a store, our <a href="https://www.codebaiz.com/blogs/app-store-rejection">app store rejection guide</a> covers the common reasons and how resubmission works.</p>
+<p></p>
+<h2>3. Weeks 3 to 6: measure the funnel, talk to users</h2>
+<p></p>
+<p>By week three the crashes should be rare and the panic should be over. Now the job changes. You are no longer asking whether the app works. You are asking where it loses people.</p>
+<p></p>
+<p><strong>Measure in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>The funnel, step by step.</strong> Install, account created, first key action completed, second visit, paid or subscribed if that is your model. Write down the percentage that survives each step. The biggest drop is your biggest problem, wherever it sits.</li>
+<li><strong>Retention at day 1, day 7 and day 30.</strong> Not as a score to celebrate or panic about, but as a baseline. You cannot know whether a later change helped if you never recorded where you started.</li>
+<li><strong>Where users arrive from.</strong> One channel will usually be doing most of the real work. Knowing which one matters for the distribution point in section 6.</li>
+</ul>
+<p></p>
+<p><strong>Fix in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>Only what the funnel indicts.</strong> If most users vanish between install and account creation, the fix lives in that step, in its wording, its length or its timing. Fix that step. Do not rebuild the home screen because it feels more productive.</li>
+<li><strong>Confusing wording on the drop off step.</strong> The cheapest funnel fix is almost always clearer copy, a removed field, or a button that says what actually happens next.</li>
+</ul>
+<p></p>
+<p><strong>Talk to users in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>Five real conversations beat five hundred survey replies.</strong> Ask people who completed the core action what nearly stopped them. Ask people who dropped off, if you can reach them, where they got stuck. You are listening for repeated friction, not collecting feature ideas.</li>
+<li><strong>Sort every piece of feedback into three piles.</strong> Broken, confusing, or missing. Broken was fixed in phase one or gets fixed now. Confusing is a copy and flow problem, usually cheap. Missing is a feature request, and it stays on the list, unbuilt, until phase three at the earliest.</li>
+</ul>
+<p></p>
+<p>This is also the phase where the measurement habit from our <a href="https://www.codebaiz.com/blogs/app-conversion-rate-optimization">app conversion rate optimization</a> post starts. Build, test, measure, improve, in that order, with real user behaviour deciding. Not build, we like it, ship.</p>
+<p></p>
+<h2>4. Weeks 7 to 12: improve one thing at a time</h2>
+<p></p>
+<p>You now have a baseline, a funnel with a known weak step, and a feedback list sorted into broken, confusing and missing. Only now does improvement work start, and it starts small on purpose.</p>
+<p></p>
+<p><strong>Improve in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>One funnel step at a time.</strong> Pick the weakest step, change one thing about it, and measure against your weeks 3 to 6 baseline. Change two things and you will never know which one worked.</li>
+<li><strong>The most repeated confusing point.</strong> If five users stumbled at the same screen in the same way, that is the best evidenced improvement you own. Fix that before any feature.</li>
+<li><strong>One missing feature, only if the evidence demands it.</strong> By day 60 or so, a genuine pattern sometimes emerges, the same missing capability blocking the same kind of user repeatedly. That is the first feature request that has earned a build slot. Everything else on the list is still a wish.</li>
+</ul>
+<p></p>
+<p><strong>Keep measuring in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>The same funnel, the same way.</strong> Consistency is what makes the numbers comparable. Changing how you measure mid quarter destroys the baseline you spent six weeks building.</li>
+<li><strong>Crash free sessions and reviews, still weekly.</strong> Stability is not a phase you graduate from. It is the floor everything else stands on.</li>
+</ul>
+<p></p>
+<p><strong>Ignore in this phase:</strong></p>
+<p></p>
+<ul>
+<li><strong>The big redesign.</strong> Ninety days in, you have evidence about steps and screens, not a case for starting the product again. If the foundations themselves are failing, that is a different conversation, and our <a href="https://www.codebaiz.com/blogs/how-to-take-mvp-to-production">guide to taking an MVP to production</a> covers the hardening work that should have happened before launch.</li>
+<li><strong>Scale preparation you do not need yet.</strong> Do not rebuild infrastructure for users you do not have. Our <a href="https://www.codebaiz.com/blogs/is-my-app-ready-to-scale">checklist for whether your app is ready to scale</a> describes the signs that growth is actually stressing the app. Until those signs appear, scale work is spending money on a problem that has not introduced itself.</li>
+</ul>
+<p></p>
+<h2>5. The First 90 Days Rhythm Board: fix, measure or ignore</h2>
+<p></p>
+<p>This is the board we would pin above the desk for the first quarter. Every task, request and worry that arrives gets sorted into one column for the phase you are in. If it lands in ignore, it waits, and waiting is a decision, not neglect.</p>
+<p></p>
+<ol>
+<li><strong>Weeks 1 to 2, stability.</strong> <strong>Fix:</strong> crashes by user count, broken sign up, sign in, core action and payments, wrong content. <strong>Measure:</strong> crash free sessions daily, every store review, replied to by a human. <strong>Ignore:</strong> feature requests, redesign urges, competitor moves.</li>
+<li><strong>Weeks 3 to 6, evidence.</strong> <strong>Fix:</strong> only the funnel step the data indicts, starting with its wording. <strong>Measure:</strong> the full funnel step by step, day 1, 7 and 30 retention as a baseline, and which channel brings real users. <strong>Ignore:</strong> any rebuild, any new feature, any metric built on too few users to mean anything.</li>
+<li><strong>Weeks 7 to 12, improvement.</strong> <strong>Fix:</strong> the weakest funnel step, one change at a time, and the most repeated confusing point. <strong>Measure:</strong> the same funnel against the same baseline, plus crashes and reviews weekly. <strong>Ignore:</strong> the big redesign, scale work with no scale symptoms, and every feature request except the one pattern the evidence keeps repeating.</li>
+</ol>
+<p></p>
+<p><strong>The weekly rhythm that runs the board:</strong> one crash and review check, one funnel read, one user conversation, and one shipped fix or improvement, every week, in that order. Four small habits. A founder can hold that rhythm personally in the first quarter, and it is exactly the rhythm a maintenance arrangement later takes over. Our guide to <a href="https://www.codebaiz.com/blogs/app-maintenance-services">what app maintenance actually includes</a> lists that standing work in full, monitoring, updates, small fixes and a monthly review, at <strong>15 to 20 percent of the original build cost per year</strong>. That figure is the honest budget for keeping this rhythm running after day 90, when you should be running the business instead of the checklist.</p>
+<p></p>
+<p><strong>How to read the board at day 90:</strong> If crashes are rare, the funnel is measured, and one or two evidenced improvements have shipped, the quarter worked, whatever the download count says. If the team shipped six features and cannot tell you the funnel numbers, the quarter was spent, not invested, and the next quarter starts by rebuilding the baseline that should exist by now.</p>
+<p></p>
+<h2>6. The product point underneath the rhythm</h2>
+<p></p>
+<p>There is a reason the ignore column matters as much as the fix column, and it is the same framework we use on every product decision. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. Missing any one of the three eventually breaks the machine.</p>
+<p></p>
+<p>The first 90 days test all three legs at once, in miniature. The funnel tells you whether the market leg is real, because strangers either complete the core action or they do not. Crash and fix work protects the product leg, because a properly engineered product is the one that keeps working under real users, not just in a demo. And the channel data tells you whether distribution exists at all, or whether launch day was your only distribution event.</p>
+<p></p>
+<p>The 1-1-1 rule applies here too. One problem, one feature, one platform was the discipline for the first version. The post launch version is just as plain. One funnel step, one change, one measurement at a time. Founders who chase twelve improvements in twelve weeks learn nothing twelve times. Founders who fix one evidenced problem at a time build a product that gets measurably better, and a record of what actually worked that no competitor can copy from the outside.</p>
+<p></p>
+<p>Reliability is the thread through all of it. Early users do not stay because an app is exciting. They stay because it works every time they open it, because their review got a reply, because the thing that frustrated them last week is fixed this week. Week after week, things simply get done when you said they would. That is what the rhythm board is really building.</p>
+<p></p>
+<h2>7. Frequently asked questions</h2>
+<p></p>
+<p><strong>What should I do first after my app launches?</strong> Fix stability and nothing else for the first two weeks. Watch crash free sessions daily, fix crashes in order of how many users they touch, repair any break in sign up, the core action or payments, and reply to every store review personally. Feature requests and redesign ideas go on a list, unbuilt, until you have funnel data.</p>
+<p></p>
+<p><strong>When should the first update after launch ship?</strong> As soon as the first real fix is ready, in a small release, rather than waiting to bundle weeks of changes into one big update. Small releases are easier to test, easier to roll back, and easier to learn from. Save larger improvement releases for weeks 7 to 12, when you have a baseline to measure them against.</p>
+<p></p>
+<p><strong>What metrics matter most in the first 90 days?</strong> Three, in order. Crash free sessions, because nothing else counts if the app does not work. The funnel from install to first key action to repeat use or payment, because it shows where you lose people. And day 1, day 7 and day 30 retention as a baseline, because later improvements are meaningless without a starting point to compare against.</p>
+<p></p>
+<p><strong>How do I tell real feedback from noise?</strong> Sort it into broken, confusing and missing. Broken is a fix. Confusing, repeated by several users at the same step, is an improvement worth making. Missing is a feature request, and a single request is noise almost by definition. A pattern, the same missing capability blocking the same kind of user again and again, is the only request that earns a build slot in the first quarter.</p>
+<p></p>
+<p><strong>How much does post launch maintenance cost?</strong> We publish one figure. Maintenance runs at <strong>15 to 20 percent of the original build cost per year</strong>, covering monitoring, OS and store updates, dependency work and small fixes. On a production grade build of <strong>$60,000 to $120,000 or more</strong>, that is the standing cost of keeping the app healthy after the first 90 days. New features and redesigns are not maintenance. They are scoped as build work, and a simpler app starts <strong>from $25,000</strong> on our <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost</a> page.</p>
+<p></p>
+<p><strong>What if my app is losing users fast in the first month?</strong> Do not rebuild and do not panic ship features. Read the funnel. Fast loss almost always concentrates at one step, a broken or confusing sign up, a core action that disappoints, or crashes on a common device. Fix that step, measure again, and talk to five users who left. If the foundations themselves are broken, crashes everywhere, every fix breaking something else, get an independent review before spending on improvements, because improving a broken foundation wastes the improvement money too.</p>
+<p></p>
+<h2>8. Want a second pair of eyes on your first 90 days?</h2>
+<p></p>
+<p>Most founders can run the rhythm board themselves. What they usually cannot do is read their own funnel and crash data objectively in week three, while launch anxiety is still loud, or tell whether a problem is a fix, a confusing screen, or a foundation issue wearing a disguise.</p>
+<p></p>
+<p>Our free app check gives you that independent read. Two engineers review your live app, its stability and its first user data with you, and give you a written report in two to three days, covering what we would fix first, what we would measure next, and what we would ignore until day 90. If the app needs ongoing care after that, our <a href="https://www.codebaiz.com/our-services/app-maintenance">app maintenance and support service</a> runs the same rhythm as standing work, so the checklist does not depend on your spare hours.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development agency with about 20 engineers and more than 300 projects launched since 2019. We build and rescue mobile and web apps, most of them in React Native, for founders who need the product to simply work, and keep working, week after week. Reliability is the product we actually sell. The code is how we deliver it.</p>
+<p></p>
+</body></html>
