@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>A founder shows us two quotes for the same app. One is $25,000. One is $68,000. The cheaper one looks like the obvious choice, until you add back everything it left out. Then the maths flips.</p>
+<p></p>
+<p><strong>TL;DR:</strong> The real <strong>cheap app development risks</strong> are not that a cheap team writes bad code on purpose. The risk is quieter. A low quote usually wins by removing work you cannot see from the outside: proper testing, a secure backend, store launch handling, accounts set up in your name, and support after launch. That work does not disappear. It returns later as bugs, a rescue, or a rebuild. Our published bands have not changed for this post. A simple app starts <strong>from $25,000</strong>, a production grade app runs <strong>$60,000 to $120,000 or more</strong>, a marketplace runs <strong>$80,000 and up</strong>, an MVP starts <strong>from $25,000</strong>, a rebuild runs <strong>$60,000 to $120,000 or more</strong>, and maintenance runs at <strong>15 to 20 percent of the build cost per year</strong>. Those bands are on our <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost</a> page. This post shows how a quote below them, or at the very bottom of them with half the scope missing, usually ends up costing more.</p>
+<p></p>
+<h2>1. What a low quote actually removes</h2>
+<p></p>
+<p>Nobody cuts price by magic. A team cuts price by cutting work, cutting senior time, or cutting what happens after the screens are built. From the outside, all three look the same, because the app demo looks fine.</p>
+<p></p>
+<p>Here is what we find missing most often when we audit a cheap build:</p>
+<p></p>
+<ul>
+<li><strong>Real testing.</strong> The app was tested on the developer&#x27;s phone, in the developer&#x27;s office, on fast wifi. It was not tested on older devices, weak connections, empty states, failed payments and the messy cases real users create on day one.</li>
+<li><strong>A secure backend.</strong> Login works, so the demo passes. Underneath, passwords, keys and user data were handled with shortcuts that only show up in an audit, or in an incident.</li>
+<li><strong>Production hardening.</strong> Error logging, monitoring, backups, rate limits and a way to ship a fix fast. None of this is visible in a demo. All of it decides whether a small problem stays small.</li>
+<li><strong>Store launch work.</strong> Submission, rejection fixes, policy answers and the back and forth with Apple and Google. Cheap quotes often end at &quot;we send you the build.&quot;</li>
+<li><strong>Ownership setup.</strong> Code, store accounts, backend and keys in the founder&#x27;s name, from day one. When this is skipped, the founder does not fully own the product they paid for.</li>
+<li><strong>After launch support.</strong> The first month with real users always finds things. A quote with no support line is a quote that plans to be gone by then.</li>
+</ul>
+<p></p>
+<p>None of these lines make a demo look better. That is exactly why they are the first lines removed.</p>
+<p></p>
+<blockquote><p>&quot;The app works&quot; is not a technical review. It is a description of a demo. The work that decides whether an app survives real users is mostly work you cannot see in a demo.</p></blockquote>
+<p></p>
+<h2>2. The Rework Maths, worked step by step</h2>
+<p></p>
+<p>This is the calculation we wish every founder ran before signing the cheaper quote. The figures below are illustrative, and every band figure is a published Code Baiz range. We are not quoting a real client project. We are showing the shape of the maths, so you can run it on your own two quotes.</p>
+<p></p>
+<p>Start with two ways to build the same production grade app.</p>
+<p></p>
+<ol>
+<li><strong>The cheap route, headline price.</strong> A low quote at <strong>$28,000</strong> for an app that, scoped properly, sits in the production grade band. It promises the screens, basic login and a launch date. Testing, hardening, store handling and support are vague or absent.</li>
+<li><strong>Add back the first real user month.</strong> Real users find the untested cases. Fixes that would have been cheap during a proper build now happen under pressure, on live users, often at emergency pace. Founders rarely budget this line, but they almost always pay it.</li>
+<li><strong>Add back the audit.</strong> When confidence drops, the founder pays for an independent check to learn what they actually own. Our own check is free, two engineers, a written verdict. Many founders only learn the full picture at this point.</li>
+<li><strong>Add back the decision the audit forces.</strong> If the foundations are sound, the app can be fixed and hardened, and the cheap quote was merely incomplete. If the architecture, security or data model are wrong at the base, the honest verdict is a rebuild, and rebuilds are scoped like new builds at <strong>$60,000 to $120,000 or more</strong>.</li>
+<li><strong>Add first year maintenance either way.</strong> At 15 to 20 percent, a $60,000 proper build carries $9,000 to $12,000 in year one maintenance. A rebuilt app carries the same maths on the rebuild figure, on top of the money already spent on the first build.</li>
+</ol>
+<p></p>
+<p>Now read the two totals plainly. The properly scoped route is roughly <strong>$68,000 to $80,000 in year one</strong> for a production grade build at $60,000 plus maintenance, with one team, one codebase and no lost months. The cheap route that ends in a rebuild is <strong>$28,000 already spent, plus a $60,000 to $120,000 rebuild, plus maintenance on the rebuild</strong>. Even at the low end, that is close to double. And it arrives a year later, after the launch window the founder was racing for has already closed.</p>
+<p></p>
+<p>That is the whole argument. Cheap is not a price. Cheap is a timing trick. The money is still spent, it is just spent twice, with a delay in the middle.</p>
+<p></p>
+<h2>3. Where the missing money reappears</h2>
+<p></p>
+<p>Founders often ask where, exactly, the saving goes. It does not vanish. It moves to one of four places.</p>
+<p></p>
+<ul>
+<li><strong>It moves to your users.</strong> Untested flows, slow screens and payment edge cases become bad reviews. Reviews are distribution in reverse. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Miss any one and the machine breaks. A broken product leg quietly breaks the distribution leg too, because unhappy users do your marketing for you, in the wrong direction.</li>
+<li><strong>It moves to a second team.</strong> Rescue work starts with archaeology. A new team has to read code nobody documented, secure accounts that were never handed over, and decide what can be kept. That learning time is part of the rescue price, and it exists only because the first build skipped the handover work.</li>
+<li><strong>It moves to your roadmap.</strong> Every month spent stabilising a shaky build is a month not spent on the feature your market actually asked for. The cost is not only money. It is the version you never shipped.</li>
+<li><strong>It moves to your negotiating position.</strong> If your code, keys and store accounts are not in your name, you cannot move teams cleanly. Our <a href="https://www.codebaiz.com/blogs/who-owns-the-code-in-app-development">ownership checklist</a> covers the five groups to secure. A founder who cannot leave cannot negotiate.</li>
+</ul>
+<p></p>
+<p>Low cost app development is not automatically bad work. Plenty of lean teams build well. The risk is not the country, the rate or the team size. The risk is a quote that cannot explain what is inside it. Offshore app development cost comparisons fail for the same reason. Comparing rates tells you nothing. Comparing scope, testing, ownership and aftercare tells you almost everything.</p>
+<p></p>
+<h2>4. The five questions that expose a cheap quote in ten minutes</h2>
+<p></p>
+<p>You do not need to read code to test a quote. Ask these five questions and listen for specifics.</p>
+<p></p>
+<ol>
+<li><strong>What testing is included, on which devices?</strong> A real answer names devices, operating system versions and the cases covered, including failed payments and poor connections. A vague answer promises &quot;full QA&quot; with no detail.</li>
+<li><strong>Who owns the accounts, and when are they created?</strong> The right answer is you, in your name, at the start. Our guide to <a href="https://www.codebaiz.com/blogs/why-do-app-development-quotes-vary">why app development quotes vary</a> shows how often this line is quietly different between two quotes.</li>
+<li><strong>What happens when Apple or Google reject the first submission?</strong> Rejections are normal. A proper quote includes the fix and resubmission work. A cheap quote often treats launch as your problem.</li>
+<li><strong>What support is included after launch, and for how long?</strong> Silence here is an answer. It means the first live bug is a new negotiation.</li>
+<li><strong>What is explicitly not included?</strong> Honest teams can list their exclusions. A team that says everything is included, at half the market price, is usually a team that has not scoped your app at all.</li>
+</ol>
+<p></p>
+<p>If you already hold two quotes, our <a href="https://www.codebaiz.com/blogs/app-development-quote-comparison">quote comparison guide</a> walks through lining them up on one shared scope, line by line. Do that before you do anything else. Most cheap quotes stop looking cheap once both quotes are forced to price the same work.</p>
+<p></p>
+<h2>5. The small paid first step that tests a team</h2>
+<p></p>
+<p>There is a safer way to learn whether a team is good, and it is not a bigger promise. It is a smaller first step.</p>
+<p></p>
+<p>Start with one problem, one feature, one platform. That is our 1-1-1 rule for early products. <strong>ONE problem, ONE feature, ONE platform.</strong> Pay for a tight, real piece of work: a scoped first version, a validation sprint, or a fix on one painful flow. Watch how the team communicates, what they document, whether they set accounts up in your name, and whether they deliver when they said they would.</p>
+<p></p>
+<p>Serious clients pay more for something surprisingly boring: reliability. Work done when promised, no surprises, week after week. A small paid step is how you test reliability before the large cheque, instead of discovering its absence after it. If the small step goes badly, you have spent a little to learn a lot. If it goes well, you have earned the confidence to scale the engagement, and the team has earned it too.</p>
+<p></p>
+<p>This is also the honest way to use a low price. A low price on a small, well defined first step, with ownership and testing included, is a sensible experiment. A low price on your entire product, with those lines missing, is a gamble dressed as a saving.</p>
+<p></p>
+<h2>6. When a cheap quote is actually fine</h2>
+<p></p>
+<p>To be fair, not every low quote is a trap. A cheap quote can be the right choice when the scope is genuinely small and the stakes are genuinely low.</p>
+<p></p>
+<ul>
+<li><strong>A simple app really is simple.</strong> Few screens, basic accounts, no custom backend and no payments can honestly sit from $25,000. If your app is truly in that band, a quote in that band is not suspicious.</li>
+<li><strong>It is a throwaway test.</strong> If you are deliberately building a short lived prototype to test demand, and you know it will be rebuilt, cheap and fast can be rational. The mistake is mistaking that prototype for a production product later.</li>
+<li><strong>The exclusions are written and accepted.</strong> A low quote that names what it leaves out, and a founder who knowingly accepts those gaps, is an honest deal. The danger is the gap nobody named.</li>
+</ul>
+<p></p>
+<p>The line is simple. Cheap plus transparent can work. Cheap plus vague is where founders get burned, usually for the second time.</p>
+<p></p>
+<h2>7. Frequently asked questions</h2>
+<p></p>
+<p><strong>Why is the cheapest app quote usually the most expensive?</strong> Because it usually removes invisible work, testing, security, hardening, store launch and support. That work returns later as fixes, rescue or a rebuild at $60,000 to $120,000 or more, on top of the money already spent.</p>
+<p></p>
+<p><strong>Is offshore app development always a risk?</strong> No. Location does not decide quality. Scope honesty, senior review, testing and ownership terms do. A vague quote is a risk in any country, and a specific, well scoped quote can be good value in any country.</p>
+<p></p>
+<p><strong>How can I tell if a low quote is missing work?</strong> Ask what testing is included, who owns the accounts, what happens after a store rejection, what support follows launch, and what is explicitly excluded. Vague answers are the warning sign.</p>
+<p></p>
+<p><strong>What should I do if I already paid for a cheap build?</strong> Do not assume it needs a rebuild, and do not assume it is fine. Get an independent check of the foundations, secure your accounts and code, then decide fix, harden or rebuild on evidence. Our <a href="https://www.codebaiz.com/our-services/app-rescue-and-takeover">app rescue guide</a> sets out that sequence.</p>
+<p></p>
+<p><strong>What is a safer way to start with a new team?</strong> Start small and paid. One problem, one feature, one platform, with ownership and testing included. Judge the team on delivery and communication, then expand.</p>
+<p></p>
+<h2>8. Get your quote checked before you sign</h2>
+<p></p>
+<p>If you are holding a cheap quote and a proper quote and cannot tell which one is honest, send both to us before you sign. I will line them up on the same scope, name what the cheap one leaves out, and tell you what the true year one total looks like on each route. If the cheap quote is genuinely complete, I will say so.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC agency of about 20 engineers. We have launched 300+ projects since 2019, across mobile and web, and a large share of our work is taking over and rescuing apps that were built cheaply the first time. We build in React Native and Node, we set accounts and code up in your name from day one, and we stay on the product after launch. The cheapest app is the one you only pay for once.</p>
+<p></p>
+</body></html>
