@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
 <p>It worked in the preview. You clicked through it, a test user signed up, a test payment even went through. Then real users arrived. People cannot log in twice. Someone can see data that is not theirs. A payment is taken and the account never unlocks. If you have a lovable app not working in production, you are not looking at bad luck. You are looking at the gap between a preview environment and a real one, and that gap has a small number of usual causes.</p>
 <p></p>
-<p><strong>TL;DR:</strong> <strong>Preview success is not production readiness.</strong> Preview tools use forgiving settings, test data, test payment modes and one happy path. Production adds real auth rules, real database security rules, live payment webhooks, real secrets and users who do unexpected things in an unexpected order. Stop any live harm first, work through the checks in order, then get a written verdict before you pay for a fix: fix, fix and harden, or rebuild. Our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue and takeover service</a> follows exactly that sequence, starting with a free check.</p>
+<p><strong>TL;DR:</strong> <strong>Preview success is not production readiness.</strong> Preview tools use forgiving settings, test data, test payment modes and one happy path. Production adds real auth rules, real database security rules, live payment webhooks, real secrets and users who do unexpected things in an unexpected order. Stop any live harm first, work through the checks in order, then get the findings in writing before you pay for a fix. Our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue and takeover service</a> starts with a free audit: you tell us the problem, we use the app ourselves, then 2 to 3 engineers check the code over 2 to 3 working days, and inside 3 days you receive a free report in three sections, product bugs, security problems, and bugs in the code. What the report supports, fixing, fixing and hardening, or rebuilding, is what gets quoted next.</p>
 <p></p>
 <h2>1. Why Preview and Production Are Different Jobs</h2>
 <p></p>
@@ -89,20 +89,20 @@
 <li><strong>Prove the break with one real path.</strong> Walk one failing journey, signup to login to payment to access, on the live app, on a real device, with a fresh account. Write down the exact step where the result stops matching the promise.</li>
 <li><strong>Trace the layer.</strong> Decide which layer owns that break: auth, database rules, payment webhook, environment settings, or the screen itself. Sections 3 to 5 give you the test for each. Do not let a screen fix stand in for a rule or webhook fix.</li>
 <li><strong>Test with a second account and a second day.</strong> Repeat the path with a different account, then return later. Many production failures only appear on account two or day two.</li>
-<li><strong>Read the verdict honestly.</strong> If the breaks are in settings, rules and one or two flows, and the foundations are sound, you have a fix job. If weak foundations show everywhere, you may have a harden or rebuild job. Section 7 explains that read.</li>
+<li><strong>Read the findings honestly.</strong> If the breaks are in settings, rules and one or two flows, and the foundations are sound, you have a fix job. If weak foundations show everywhere, you may have a harden or rebuild job. Section 7 explains that read.</li>
 </ol>
 <p></p>
 <p>Keep the notes from steps 2 to 4. A short record of one proved break, with the layer traced, is worth more than a long list of screenshots and guesses.</p>
 <p></p>
 <blockquote><p>Do not ask, is my app broken. Ask, which layer broke, on which real path, proved with which account. That question has an answer you can act on.</p></blockquote>
 <p></p>
-<h2>7. Fix, Fix and Harden, or Rebuild: How to Read the Verdict</h2>
+<h2>7. Fix, Fix and Harden, or Rebuild: How to Read the Report</h2>
 <p></p>
-<p>Not every broken AI built app needs to start again, and not every one can be patched into safety. The honest sequence on our rescue page is a free check, then a written verdict, fix, fix and harden, or rebuild, then a written quote.</p>
+<p>Not every broken AI built app needs to start again, and not every one can be patched into safety. The honest sequence on our rescue page is a free audit, then the free report in three sections, then a written quote for what the report supports: fix, fix and harden, or rebuild.</p>
 <p></p>
 <ul>
 <li><strong>Fix, when the foundations are sound.</strong> The breaks are specific: a webhook address, a rule that was never tightened, a session setting, a reset flow. Fix those, test the full path again, and ship.</li>
-<li><strong>Fix and harden, when the app works but production standards were never applied.</strong> Rules need rewriting by ownership, secrets need moving to the server, payments need to trust webhooks instead of screens, and auth needs the return visit tests. This is the most common verdict for a preview built app that found real users.</li>
+<li><strong>Fix and harden, when the app works but production standards were never applied.</strong> Rules need rewriting by ownership, secrets need moving to the server, payments need to trust webhooks instead of screens, and auth needs the return visit tests. This is the most common outcome for a preview built app that found real users.</li>
 <li><strong>Rebuild, when the foundations are missing.</strong> If the data model cannot protect ownership, auth is tangled across duplicate accounts, and every change breaks another flow, patching costs more than it saves. A production grade rebuild sits in the <strong>$60,000 to $120,000 or more</strong> range on our published pages. Our <a href="https://www.codebaiz.com/blogs/cost-to-rebuild-an-app">cost to rebuild an app guide</a> walks through that decision maths.</li>
 </ul>
 <p></p>
@@ -126,7 +126,7 @@
 <li><strong>Do not test only with your own account.</strong> It was created during the build, often with special access or old data. Most production breaks hide from it and hit new users first.</li>
 <li><strong>Do not call test mode proof.</strong> A test payment and a preview login prove the preview. Live mode, a fresh account and a real device prove production.</li>
 <li><strong>Do not leave a known exposure for later.</strong> An app with readable user data is not nearly done. It is actively unsafe.</li>
-<li><strong>Do not pay for a rebuild before a written verdict.</strong> Equally, do not pay for patch after patch once the verdict is clearly rebuild. Both mistakes come from skipping the check.</li>
+<li><strong>Do not pay for a rebuild before a written report.</strong> Equally, do not pay for patch after patch once the report points clearly to a rebuild. Both mistakes come from skipping the check.</li>
 </ul>
 <p></p>
 <h2>Frequently Asked Questions</h2>
@@ -135,17 +135,17 @@
 <p></p>
 <p><strong>What should I check first?</strong> Harm first, then proof. Check whether any user can read data that is not theirs, and whether secrets are in client code. Then prove one break on one real path and trace which layer owns it.</p>
 <p></p>
-<p><strong>Can a vibe coded app be fixed, or does it always need a rebuild?</strong> Many can be fixed, or fixed and hardened, when the foundations are workable. A rebuild is for missing foundations. The verdict should come from a check, in writing, before paid work starts.</p>
+<p><strong>Can a vibe coded app be fixed, or does it always need a rebuild?</strong> Many can be fixed, or fixed and hardened, when the foundations are workable. A rebuild is for missing foundations. That answer should come from an audit, in writing, before paid work starts.</p>
 <p></p>
-<p><strong>How much does it cost to fix a Lovable or Bolt app?</strong> There is no honest published price for a fix before an assessment, because the same symptom can be a small settings fix or a deep payment problem. The published rebuild figure is $60,000 to $120,000 or more. The check on our rescue route is free, followed by a written verdict and quote.</p>
+<p><strong>How much does it cost to fix a Lovable or Bolt app?</strong> There is no honest published price for a fix before an assessment, because the same symptom can be a small settings fix or a deep payment problem. The published rebuild figure is $60,000 to $120,000 or more. The audit on our rescue route is free, and its report is free too, followed by a quote based on the findings.</p>
 <p></p>
 <p><strong>My payments are taken but accounts do not unlock. What broke?</strong> Usually the webhook chain. It may point at a preview address, test and live modes may be mixed, or the app may trust the success screen instead of the provider confirmation. Reconcile one real transaction end to end.</p>
 <p></p>
 <p><strong>Is it safe to keep users on the app while it is being fixed?</strong> Only if the harm check is clean. If data is readable across accounts or a secret is exposed, restrict that first, even if it means pausing part of the app.</p>
 <p></p>
-<h2>Your App Broke in Production. Get a Written Verdict Before You Pay for a Fix.</h2>
+<h2>Your App Broke in Production. Get a Written Report Before You Pay for a Fix.</h2>
 <p></p>
-<p>Send us the one proved break from the triage, or just tell us where real users are getting stuck and we will run the check from the start. Our <a href="https://www.codebaiz.com/free-app-check">free app check</a> is the route in: two engineers look at the app, and you get a written verdict, fix, fix and harden, or rebuild, before any paid work begins. No guessing, and no rebuild sold where a fix would do.</p>
+<p>Send us the one proved break from the triage, or just tell us where real users are getting stuck and we will run the check from the start. Our <a href="https://www.codebaiz.com/free-app-check">free app check</a> is the route in: 2 to 3 engineers check the app and its code over 2 to 3 working days, after we have used the app ourselves, and inside 3 days you get a free written report in three sections, product bugs, security problems, and bugs in the code, before any paid work begins. What the report supports, fix, fix and harden, or rebuild, is what gets quoted. No guessing, and no rebuild sold where a fix would do.</p>
 <p></p>
 <p>Code Baiz is a mobile and web app development agency in Brooklyn, New York. Our team of around 20 engineers has shipped more than 300 projects since 2019, most of them in React Native. We build, rescue and maintain apps for founders and businesses who cannot afford to get it wrong twice.</p>
 <p></p>
