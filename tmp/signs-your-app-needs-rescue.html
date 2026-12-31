@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>Every founder with a live app knows the patch cycle. A user reports a problem. The developer fixes it. A week later something nearby breaks. You patch that too. For a while, this is just normal product work. Apps need fixes, and fixes are cheaper than starting again.</p>
+<p></p>
+<p>Then, slowly, the maths changes. The patches get slower. The same problems come back wearing different clothes. Your developer starts warning you before every release instead of reassuring you. At some point you are no longer maintaining an app. You are feeding one.</p>
+<p></p>
+<p>This post is about that point. These are the <strong>signs your app needs rescue</strong>, the moment where patching stops being the sensible, cheaper option and becomes the expensive way to stand still. None of the signs below needs technical knowledge to spot. If you run a business and your app is part of how customers reach you, you can check every one of them yourself in about ten minutes.</p>
+<p></p>
+<p><strong>TL;DR:</strong> One or two of these signs is normal life for a live app. Three to five means the system underneath the patches needs a proper check before you spend more on fixes. Six or more means stop patching and start a rescue conversation. A rescue does not begin with coding or with a price. It begins with an audit. You tell the team the problem. They use your app themselves and log the product issues. Then, with access to your code, <strong>2 to 3 engineers</strong> check it for <strong>2 to 3 working days</strong>, covering security, bugs, validations, core flows, edge cases and the latent faults regular testing misses. You receive a <strong>free report in three sections</strong>: product bugs, security problems, and bugs in the code. The whole audit stage takes <strong>3 days</strong>. Our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue service</a> explains that sequence, and our <a href="https://www.codebaiz.com/free-app-check">free app check</a> is where it starts.</p>
+<p></p>
+<h2>1. The Rescue Scorecard: score your app in ten minutes</h2>
+<p></p>
+<p>Work through the ten signs in the next section and count how many are true for your app today. Be honest rather than hopeful. A sign counts if it has happened in the last few months, not once two years ago.</p>
+<p></p>
+<ol>
+<li><strong>0 to 2 signs, keep patching, with discipline.</strong> Your app is probably sound at the foundations. Keep fixing in user pain order, keep releases small, and recheck this list every few months.</li>
+<li><strong>3 to 5 signs, get the system checked before the next patch.</strong> The pattern matters more than any single sign. Something structural is likely sitting underneath the surface problems, and each new patch is a guess until someone looks properly.</li>
+<li><strong>6 or more signs, stop patching and start a rescue.</strong> At this level the patches are not failing because your developer is careless. They are failing because the app underneath them cannot hold them. More patching spends money without changing that.</li>
+</ol>
+<p></p>
+<blockquote><p>A patch fixes a symptom. A rescue finds out why the symptoms keep arriving. If you cannot remember the last fix that stayed fixed, you are probably past the patching stage.</p></blockquote>
+<p></p>
+<h2>2. The ten signs, in the order founders usually notice them</h2>
+<p></p>
+<h3>Sign 1: The same crash keeps coming back</h3>
+<p></p>
+<p>A crash gets fixed, the release goes out, and two versions later users are reporting the same failure, or one close enough that you recognise it. Returning crashes usually mean the fix treated the visible error, not the condition that caused it. One returning crash is bad luck. A pattern of them is information about the code underneath.</p>
+<p></p>
+<h3>Sign 2: Every update breaks something else</h3>
+<p></p>
+<p>You approve a small change and an unrelated part of the app stops working. Payments wobble after a profile update. Login breaks after a design change. This is the classic sign of an app built without separation and without automated tests, where one change can touch everything. We wrote a full post on the <a href="https://www.codebaiz.com/blogs/signs-of-a-badly-built-app">signs of a badly built app</a> if you want the wider symptom list. When updates themselves become the risk, founders start avoiding updates, and that leads straight to sign three.</p>
+<p></p>
+<h3>Sign 3: You are afraid to release</h3>
+<p></p>
+<p>Founders feel this one before they can explain it. Releases get delayed. Updates pile up because shipping feels dangerous. The app falls behind on store requirements and operating system changes, not because nobody cares, but because every release has become a gamble. Fear of your own release process is a business problem, not a technical detail.</p>
+<p></p>
+<h3>Sign 4: The stores are warning you</h3>
+<p></p>
+<p>Apple and Google send plain warnings before they act: policy notices, outdated software warnings, performance flags for crashes and slow starts. A single warning with a clear fix is routine maintenance. Warnings that stack up, or that your developer cannot clear, mean the app is drifting out of the rules it has to live under. Stores do not rescue apps. They remove them.</p>
+<p></p>
+<h3>Sign 5: A data scare has already happened</h3>
+<p></p>
+<p>A user saw another user&#x27;s information. A backup or a test database turned out to be reachable. Login codes or keys were found somewhere they should never be. Even one of these, even if it looks small and even if nobody outside noticed, changes the conversation completely. Data problems do not stay small on their own, and &quot;we think it is fine now&quot; is not a check. This sign alone justifies a proper security look, whatever your total score.</p>
+<p></p>
+<h3>Sign 6: Your developer cannot explain the system</h3>
+<p></p>
+<p>Ask a simple question: if we change this, what else might it affect? A team that understands its own app can answer in plain language, with honest uncertainty in the right places. Vague answers, long silences, or &quot;we will find out when we try&quot; on every question means nobody holds the whole picture. An app nobody can explain is an app nobody can safely fix.</p>
+<p></p>
+<h3>Sign 7: Only one person can work on it</h3>
+<p></p>
+<p>If every fix waits for one developer, and that developer is busy, ill or on holiday, your app has a single point of failure wearing a person&#x27;s name. This is common with apps built by one freelancer or one offshore developer over a long period. The knowledge lives in their head, not in the code or the documents. That is fragile even while the relationship is good, and it becomes an emergency the day the relationship ends. Our post on <a href="https://www.codebaiz.com/blogs/app-handover-checklist">how to take over an app from another developer</a> shows what a proper handover should have covered.</p>
+<p></p>
+<h3>Sign 8: Fixes take longer every month</h3>
+<p></p>
+<p>Compare a simple fix today with the same kind of fix a year ago. If the time and the quote keep growing for work that has not grown, the code is resisting change. Developers call this technical debt. Founders feel it as a rising price for standing still. Rising fix times are one of the clearest financial signs that the foundations, not the features, are now the problem.</p>
+<p></p>
+<h3>Sign 9: Users are telling you, in reviews and support</h3>
+<p></p>
+<p>Your one star reviews name the same failures month after month. Support messages start with &quot;again&quot;. Users are doing your quality reporting for you, for free, in public. When the same complaint survives several releases, the issue is rarely effort. The team is working. The system is not letting the work land. If your developer has already gone quiet entirely, that is its own emergency, and our guide for when <a href="https://www.codebaiz.com/blogs/my-developer-disappeared">my developer disappeared</a> covers the first steps.</p>
+<p></p>
+<h3>Sign 10: You are planning growth on top of it</h3>
+<p></p>
+<p>This is the sign founders miss because it sounds positive. The app limps along at its current size, so it feels manageable. Then a partnership, a launch or a marketing push is about to send it ten times the users. An app that barely holds at today&#x27;s load does not survive growth, it advertises its weaknesses to a bigger audience. If growth is coming and any three signs above are already true, the check needs to happen before the growth, not after the crash.</p>
+<p></p>
+<h2>3. Patch, stabilise or rebuild: what each score usually means</h2>
+<p></p>
+<p>The score points you toward one of three honest routes. None of them starts with a rebuild sales pitch.</p>
+<p></p>
+<ul>
+<li><strong>Patch, properly.</strong> For low scores. The foundations are sound, the problems are local, and disciplined fixing in user pain order is the right spend. Keep releases small, test on real devices, and keep the scorecard habit.</li>
+<li><strong>Stabilise first.</strong> For middle scores. Before new features, the work is securing accounts and code, fixing the top crashes, closing the data risks, and putting basic testing around the flows users depend on. Our post on <a href="https://www.codebaiz.com/blogs/app-rescue-services">app rescue services and the first 30 days</a> walks through how that opening month should look.</li>
+<li><strong>Rebuild, in whole or in part.</strong> For high scores where the audit shows the foundations have failed. This is a decision to make on evidence, not frustration. Our guide to <a href="https://www.codebaiz.com/blogs/rebuild-vs-refactor-app">rebuild vs refactor</a> sets out the foundation test we use. Where a rebuild is the answer, our published range is <strong>$60,000 to $120,000 or more</strong>, and a rebuild can run beside the live app so users are not left with nothing while it happens.</li>
+</ul>
+<p></p>
+<p>Notice what is missing from that list: a price for the rescue itself, quoted before anyone has looked. There is no honest version of that number. The findings decide the work, and the work decides the price.</p>
+<p></p>
+<h2>4. What a real check looks like, before any rescue starts</h2>
+<p></p>
+<p>If your score says check, here is what to expect from a proper one, and what to refuse.</p>
+<p></p>
+<p><strong>First, you tell the team the problem.</strong> Most founders who reach this stage were burned by previous developers. Whatever your version is, the check starts with the problem as you experience it, not with a sales deck.</p>
+<p></p>
+<p><strong>Second, the team uses your app.</strong> Balawal uses the app himself, the way your users do, and logs the issues in the product: the flows that confuse, the screens that fail, the things that feel broken before any code is opened.</p>
+<p></p>
+<p><strong>Third, engineers check the code.</strong> With access to your code, 2 to 3 engineers spend 2 to 3 working days on security, bugs, validations, core flows and edge cases, including the latent faults regular testing misses. The example we use often: a login token set to expire in 30 minutes, with the refresh function written incorrectly. It passes every demo and still logs users out in production.</p>
+<p></p>
+<p><strong>The free report has three sections:</strong> product bugs, security problems, and bugs in the code. The whole audit stage takes 3 days. If you want to go deeper, a paid report covers each section in more depth, plus UX issues and architectural mistakes.</p>
+<p></p>
+<p>Refuse any version of this that skips the looking and goes straight to a number. A rescue priced before an audit is a guess, and the founder always pays for the guessing.</p>
+<p></p>
+<h2>5. Why founders wait too long</h2>
+<p></p>
+<p>Almost nobody scores their app at the first sign. There are good reasons, and naming them helps.</p>
+<p></p>
+<ul>
+<li><strong>Sunk cost.</strong> You have already spent real money on this app. Admitting the foundations may be wrong feels like writing that money off. In practice, the audit often shows the opposite: much of what you paid for can be kept, once the weak parts are named.</li>
+<li><strong>Hope that the next patch is the one.</strong> Sometimes it is. The scorecard exists because sometimes it is not, and the difference is visible in the pattern, not in any single release.</li>
+<li><strong>Fear of the rebuild word.</strong> Developers who love rebuilding have made founders rightly suspicious of it. A proper check protects you from that too, because it has to show its evidence in three written sections before anyone recommends anything.</li>
+</ul>
+<p></p>
+<p>There is also a product point here, and it is one Balawal makes often. A successful product needs a validated market, a properly engineered product, and consistent sales, marketing and distribution. Problem times Product times Distribution. When the product leg is broken, more distribution just sends more people to a broken app, and more features land on foundations that cannot hold them. Fix the leg that is broken first. That is what a rescue is.</p>
+<p></p>
+<h2>6. Frequently asked questions</h2>
+<p></p>
+<p><strong>How do I know if my app needs a rescue or just better maintenance?</strong> Maintenance keeps a sound app current: updates, monitoring, small fixes. If your score is 0 to 2, maintenance is probably your answer, and our post on <a href="https://www.codebaiz.com/blogs/app-maintenance-services">what app maintenance actually includes</a> covers that work. Rescue starts when the problems are structural: returning crashes, updates that break other features, data scares, or a system nobody can explain.</p>
+<p></p>
+<p><strong>Can a rescue save an app, or does it always end in a rebuild?</strong> Most apps that reach a proper check do not need a full rebuild. They need the weak parts found and fixed in the right order. A rebuild is the answer only when the audit shows the foundations themselves have failed: the wrong architecture, broken security at the base, or code so tangled that every change is a risk. That is exactly what the three section report is for.</p>
+<p></p>
+<p><strong>How much does it cost to fix a bad app?</strong> There is no honest figure before an audit, because the findings set the work. The check itself, as described above, is free and takes 3 days. Where the evidence does point to a rebuild, our published range is $60,000 to $120,000 or more. Anyone quoting a precise rescue price before looking at your app is guessing.</p>
+<p></p>
+<p><strong>What do you need from me to start a check?</strong> Tell us the problem, give us access to the app as a user, and, for the code stage, access to the code. If you do not control your own code or accounts, say so early. Securing ownership is step zero, and it is a solvable problem in most cases.</p>
+<p></p>
+<p><strong>My developer says the app just needs a few more fixes. How do I test that claim?</strong> Run the scorecard. If the same signs have survived the last few rounds of fixes, the claim has already been tested by your own release history. A second, independent check costs you nothing at the audit stage and gives you evidence either way. If the report says the app is sound, you have lost nothing and gained certainty.</p>
+<p></p>
+<h2>7. Get the check before the next patch</h2>
+<p></p>
+<p>If you scored 3 or more, the next patch is a guess until someone qualified has looked at the whole system. Start with the free check. You tell us the problem, we use your app, our engineers check the code, and you get the three section report inside the 3 day audit stage. Then you decide, with evidence, whether to patch, stabilise or rebuild. Book it through our <a href="https://www.codebaiz.com/free-app-check">free app check</a>, or read more about how our <a href="https://www.codebaiz.com/our-services/app-rescue">app rescue service</a> works.</p>
+<p></p>
+<p>Code Baiz is a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ projects since 2019, building mobile and web apps, and taking over and stabilising apps that other teams built. If your app is showing these signs, we are happy to look and tell you plainly what we find.</p>
+<p></p>
+</body></html>
