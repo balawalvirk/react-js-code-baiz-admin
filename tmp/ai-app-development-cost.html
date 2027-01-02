@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset='utf-8'><title>article</title></head><body>
+<p>TITLE: AI App Development Cost: What Building With AI Features Really Takes SLUG: ai-app-development-cost EXCERPT: AI app development cost is two numbers, not one. There is the build, which sits inside the normal published bands, and there is the model bill, which arrives every month your app runs and can change while you sleep. This guide separates the two, names the hidden build cost most quotes skip (your data), and gives you a running cost ledger to fill in before you launch. META_DESCRIPTION: AI app development cost explained: the build bands, the hidden data cost inside them, and the monthly model bill most quotes never mention. PRIMARY_KEYWORD: ai app development cost SECONDARY_KEYWORDS: cost to build an ai app, ai features app cost AUTHOR: Balawal Virk PRIMARY_TAG: Mobile App Development SECONDARY_TAGS: App Development Cost, AI Apps ALT_TEXT: A close up photo of a hand holding a smartphone showing a chat conversation, under a headline reading AI App Development Cost, with four chips, build bands, data readiness, monthly model bill, expert review ORIGINAL_VALUE: Custom Running Cost Ledger, five monthly lines a founder fills in before launch (model calls, data and storage, human review time, monitoring and evaluation, and a model change reserve), plus a worked example built from Google&#x27;s published Gemini Flash prices showing an illustrative model bill doubling from $1,012.50 to $2,025 a month on 1 January 2027 with no change in the app itself</p>
+<p></p>
+<p>---</p>
+<p></p>
+<p>Every founder asking about <strong>ai app development cost</strong> this year is really asking two questions and hearing one answer. The first question is what it costs to build the app. The second is what it costs to run the AI inside it, month after month, for as long as the app lives. Most quotes answer the first question and stay quiet about the second, and that silence is where AI projects go over budget.</p>
+<p></p>
+<p>This post separates the two numbers. The build sits inside the same published bands as any other app, and our <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost page</a> sets those out in full. What AI changes is what sits inside the build, and what starts billing you the day you launch.</p>
+<p></p>
+<p><strong>TL;DR:</strong> A simple app starts <strong>from $25,000</strong>, a production grade app runs <strong>$60,000 to $120,000 or more</strong>, and an AI first app is priced inside those bands, not above them by magic. Inside the build, the hidden cost is your data: cleaning it, structuring it and checking what the model does with it. After launch, the model itself bills by usage, and that bill can change without your app changing at all. On 1 January 2027, Google&#x27;s published Gemini Flash prices doubled overnight when introductory pricing ended. Section 5 gives you the five line Running Cost Ledger to fill in before launch, and section 6 works that price change through a real usage example.</p>
+<p></p>
+<h2>1. Three different products hide inside the words AI app</h2>
+<p></p>
+<p>Before any number makes sense, name which product you are actually building, because the three kinds carry very different costs.</p>
+<p></p>
+<p><strong>AI as a feature in a normal app.</strong> Your app does a normal job, accounts, bookings, orders, tracking, and one part of it uses a model: a support chat, smarter search, summaries, recommendations. This is the most common request and usually the most sensible one. Most of the build is ordinary app work, and the AI part is one well fenced feature.</p>
+<p></p>
+<p><strong>AI as the product.</strong> The model is the reason the app exists: a coach, a drafting tool, a document reader, an assistant. Here the AI work is the core build, and the quality of the answers is the product quality. Evaluation, testing the model against real questions and scoring what comes back, becomes a major line of work, not a polish step.</p>
+<p></p>
+<p><strong>AI as internal tooling.</strong> The model works behind the scenes for your team: sorting enquiries, drafting replies a person approves, tagging content. Users never chat with it directly. This is often the cheapest place to start and the fastest to pay back, because a human still checks the output before it touches a customer.</p>
+<p></p>
+<p>If your app already exists and works, you are in the first group, and our guide on <a href="https://www.codebaiz.com/blogs/add-ai-features-to-existing-app">how to add AI features to an existing app</a> covers that job in detail. This post is for the founder pricing a new build where AI is in the plan from day one.</p>
+<p></p>
+<h2>2. The build cost sits inside the normal bands</h2>
+<p></p>
+<p>There is no separate AI price list, and you should be suspicious of any agency that shows you one. An AI app is still an app: screens, accounts, a backend, payments if it sells something, store launch, testing. The published bands apply.</p>
+<p></p>
+<ul>
+<li><strong>Simple app, from $25,000.</strong> Few screens, basic accounts, no custom backend. An AI feature here is usually a single call to a model behind one screen, for example answering questions from a fixed set of your content.</li>
+<li><strong>Production grade app, $60,000 to $120,000 or more.</strong> Custom backend, payments, an admin panel, both stores, proper testing. Most serious AI first apps land here, because the model work needs a real backend to hold the keys, check permissions and log what the AI said.</li>
+<li><strong>Marketplace app, $80,000 and up.</strong> Two user apps plus admin, payments and trust features. Adding AI, matching, pricing suggestions, content checks, adds model work on top of an already large build.</li>
+<li><strong>MVP first version, from $25,000.</strong> The smallest version that can win real users. For an AI product this means one model powered job done well, not five done thinly.</li>
+<li><strong>Maintenance, 15 to 20 percent of the build cost per year.</strong> Updates, monitoring, store changes and small fixes. Note that this covers the app. It does not cover the model bill in section 5, which is separate and usage based.</li>
+</ul>
+<p></p>
+<p>What moves you inside those bands is not the word AI. It is how much of the app the model touches, how good the answers have to be before a user can trust them, and the subject of the next section, your data.</p>
+<p></p>
+<blockquote><p>The model is rented. The app is owned. Budget for the rent with the same seriousness as the build, because the rent never stops.</p></blockquote>
+<p></p>
+<h2>3. The hidden build cost is your data, not the model</h2>
+<p></p>
+<p>Founders expect the model to be the expensive part of the build. It rarely is. Connecting an app to a model is well understood work. The expensive surprise, the one that turns a tidy quote into a long project, is the state of the data the model has to work with.</p>
+<p></p>
+<p><strong>Where the data cost actually sits:</strong></p>
+<p></p>
+<ul>
+<li><strong>Cleanup.</strong> Your help articles, product records, price lists and documents were written for people, over years, by different hands. They contradict each other in places. A person reading them shrugs and uses judgment. A model reads them literally and answers from whichever version it found. Someone has to reconcile the sources before the model can be trusted with them.</li>
+<li><strong>Structure.</strong> Facts scattered across PDFs, spreadsheets and inboxes have to become records the app can search and cite. That is ordinary, unglamorous engineering work, and it is priced like engineering work.</li>
+<li><strong>Permissions.</strong> Every record needs to say who it belongs to. If your data does not carry ownership clearly, an AI feature that searches or summarises can show one user another user&#x27;s information. Fixing that is data design work, and it has to happen before the feature, not after an incident.</li>
+<li><strong>An evaluation set.</strong> Before launch, someone has to write down the real questions your users will ask, including the awkward and hostile ones, and check what the model answers. For an AI as the product build, this set runs to hundreds of questions and gets rerun after every significant change. It is skilled human time, and honest quotes include it.</li>
+</ul>
+<p></p>
+<p>A useful test before you sign anything: ask the agency what they assume about your data. If the quote assumes your content is clean, current and structured, and yours is not, the difference will arrive later as change requests. Our guide to <a href="https://www.codebaiz.com/blogs/questions-to-ask-app-development-company">questions to ask an app development company</a> covers how to pin assumptions like this down in writing.</p>
+<p></p>
+<h2>4. Expert review is a build cost, not an optional extra</h2>
+<p></p>
+<p>There is a pattern we keep coming back to, because it decides whether AI output can be trusted: expert level output needs expert level checking. We wrote about it in <a href="https://www.codebaiz.com/blogs/15-an-hour-expert-yc-request-for-startups">the $15 an hour expert post</a>, about YC&#x27;s request for startups built on pairing smart generalists with AI tools. The same logic runs inside an AI app. The model produces. A person who knows the subject decides whether what it produced is right.</p>
+<p></p>
+<p><strong>In build terms, that means three things are in the scope, not on a wish list:</strong></p>
+<p></p>
+<ul>
+<li><strong>A review path for high stakes answers.</strong> Anything touching money, health, legal questions or account changes needs a route to a human, and the app has to hand off instead of letting the model improvise.</li>
+<li><strong>Logging you can audit.</strong> When a user says the app told them something wrong, you need to see what was asked, what data the model was given, and what it answered. Without that, every complaint is an argument nobody can settle.</li>
+<li><strong>Guardrails set by people who know the product.</strong> What the AI may never say, never promise and never do has to be written by someone who understands your business, then enforced in code.</li>
+</ul>
+<p></p>
+<p>If your product idea goes further and puts an agent in charge of actions, not just answers, read <a href="https://www.codebaiz.com/blogs/ai-agent-development-for-startups">should your app have an AI agent</a> before pricing anything. Agents multiply both the review work and the running cost, because an agent makes many model calls to finish one job.</p>
+<p></p>
+<p>And one warning from experience: AI written code carries its own risks into the build itself. Our post on <a href="https://www.codebaiz.com/blogs/ai-generated-app-security-vulnerabilities">why AI generated app security vulnerabilities keep happening</a> names the flaws we keep finding, exposed keys, weak session handling and missing rate limits. An AI app built carelessly can ship those flaws while its headline feature demos beautifully.</p>
+<p></p>
+<h2>5. The Running Cost Ledger: the second number nobody quotes</h2>
+<p></p>
+<p>Here is the tool we want you to keep. Before launch, fill in these five lines with your own expected usage. If a line is blank, that is not a saving. It is a surprise scheduled for later.</p>
+<p></p>
+<ol>
+<li><strong>Model calls.</strong> Your expected number of AI requests per month, multiplied by the average input and output size of each request, priced at your model&#x27;s published per token rates. This is the line that grows with success.</li>
+<li><strong>Data and storage.</strong> Indexing your content for search, storing conversation history and logs, and the database the AI reads from. Small at first, steady, and easy to forget.</li>
+<li><strong>Human review time.</strong> The staffed review path from section 4. Price it in hours per week, honestly, at your real staff cost.</li>
+<li><strong>Monitoring and evaluation.</strong> Rerunning your evaluation set after model updates, checking answer quality, and watching for the slow drift as your content changes and the model&#x27;s answers quietly age.</li>
+<li><strong>Model change reserve.</strong> A contingency line for the day your provider changes prices, retires your model, or changes its terms. This is not pessimism. It happened, on the record, this week, and the next section shows the maths.</li>
+</ol>
+<p></p>
+<p><strong>How to read the ledger:</strong> if line 1 at your hoped for usage is larger than your app&#x27;s subscription or transaction income at that usage, the product does not work yet, no matter how good the demo is. Fix the shape first: route simple jobs to a cheaper model, cache the answers many users share, and keep the strongest model for the jobs that earn it. Those are design decisions, and they are far cheaper to make before launch than after.</p>
+<p></p>
+<h2>6. A worked example: the bill that doubled while the app slept</h2>
+<p></p>
+<p>On 1 January 2027, the paid Standard prices for Google&#x27;s Gemini 3.8 Flash and 3.6 Flash models doubled, because the introductory pricing printed on Google&#x27;s own Gemini API pricing page expired on 31 December 2026. Input went from <strong>$0.75 to $1.50 per million tokens</strong>, and output, thinking tokens included, from <strong>$3.75 to $7.50 per million tokens</strong>. Every paid tier moved the same way, including the cached input and cache storage rates. No code changed. No founder approved anything. The price list simply reached its scheduled date.</p>
+<p></p>
+<p>Now run an illustrative app through it. Say your app makes <strong>300,000 AI requests a month</strong>, and an average request sends <strong>2,000 input tokens</strong> and gets back <strong>500 output tokens</strong>. That is 600 million input tokens and 150 million output tokens a month.</p>
+<p></p>
+<ul>
+<li><strong>At the December prices:</strong> 600 times $0.75 is $450 for input, and 150 times $3.75 is $562.50 for output. Total <strong>$1,012.50 a month</strong>.</li>
+<li><strong>At the January prices:</strong> 600 times $1.50 is $900 for input, and 150 times $7.50 is $1,125 for output. Total <strong>$2,025 a month</strong>.</li>
+</ul>
+<p></p>
+<p>Same app, same users, same answers. The model line on the ledger doubled, adding about <strong>$12,150 a year</strong> that was in nobody&#x27;s launch budget unless they had read the pricing page&#x27;s small print. This is arithmetic on published prices, not an invoice, and your numbers will differ with your usage. The lesson does not depend on the exact figures: <strong>a running cost priced by someone else, per use, can move on a date you did not choose.</strong> That is why line 5 of the ledger exists, and why routing and caching decisions belong in the build, not in a panic after the first big invoice.</p>
+<p></p>
+<h2>7. Where founders overspend, and where they underspend</h2>
+<p></p>
+<p><strong>Overspending usually looks like this:</strong></p>
+<p></p>
+<ul>
+<li><strong>Five AI features in version one.</strong> Each one needs its own data work, evaluation and review path. One feature, proven, then the second, is the order that survives contact with real users. It is the 1-1-1 rule applied to AI: ONE problem, ONE feature, ONE platform, until the first one earns the second.</li>
+<li><strong>The strongest model for every job.</strong> Summarising a short note and drafting a legal summary are not the same job. Paying flagship prices for routine work is the most common silent leak in the model bill.</li>
+<li><strong>Custom training too early.</strong> Training or fine tuning a model on your data is the most expensive route and the one most apps do not need. A general model, well integrated, with your data properly prepared, delivers most of the value first.</li>
+</ul>
+<p></p>
+<p><strong>Underspending is quieter and more damaging:</strong></p>
+<p></p>
+<ul>
+<li><strong>No evaluation set.</strong> Without one, you learn about bad answers from angry users, in public, in your store reviews.</li>
+<li><strong>No review path.</strong> A successful product needs three legs: a validated market, a properly engineered product, and consistent sales, marketing and distribution. An AI that confidently gives a wrong answer about money or health knocks the product leg out from under the other two, and no amount of distribution fixes a product users have stopped trusting.</li>
+<li><strong>No reserve.</strong> Section 6 is the whole argument. Prices move. Models get retired. Terms change. A budget with no line for that is a hope, not a budget.</li>
+</ul>
+<p></p>
+<h2>8. How to get an AI quote you can actually trust</h2>
+<p></p>
+<p>When you compare quotes for an AI app, ask each agency the same five questions and compare the answers, not just the totals.</p>
+<p></p>
+<ol>
+<li><strong>Which band is this priced in, and what sits inside it?</strong> The answer should name the published band and list what the AI work adds: data preparation, evaluation, review tooling, logging.</li>
+<li><strong>What do you assume about my data?</strong> Clean and structured, or is cleanup in the price? Get the assumption in writing.</li>
+<li><strong>What will the model bill look like at my expected usage?</strong> They cannot know your usage, but they should be able to build the ledger from section 5 with you, line by line, at published prices.</li>
+<li><strong>What happens when the provider changes the price or retires the model?</strong> A good answer talks about routing between models and a reserve. A shrug is also an answer.</li>
+<li><strong>Who reviews the AI, and what happens when it is wrong?</strong> If there is no named review path and no audit log, the quote is missing the work that makes the feature safe.</li>
+</ol>
+<p></p>
+<p>Our post on <a href="https://www.codebaiz.com/blogs/why-do-app-development-quotes-vary">why the same app gets quotes from $25,000 to $200,000</a> explains how much of any quote spread is hidden exclusions. With AI quotes, the exclusions are usually the data work and the running cost. Now you know where to look.</p>
+<p></p>
+<h2>Frequently asked questions</h2>
+<p></p>
+<p><strong>How much does it cost to build an AI app?</strong> The build sits inside the normal published bands: a simple app from $25,000, a production grade app at $60,000 to $120,000 or more, a marketplace at $80,000 and up, and an MVP first version from $25,000. AI changes what sits inside the build, mainly data preparation, evaluation and review work, and it adds a separate monthly model bill on top.</p>
+<p></p>
+<p><strong>What is the monthly running cost of an AI app?</strong> There is no honest fixed figure, because it is priced per use. It depends on your request volume, the size of each request, your model choice, and how much human review you staff. Fill in the five line Running Cost Ledger in section 5 with your own expected usage at your provider&#x27;s published prices. Section 6 shows a worked example where that bill is $2,025 a month at current Gemini Flash prices.</p>
+<p></p>
+<p><strong>Can AI model prices really change after I launch?</strong> Yes, and it just happened. Google&#x27;s Gemini 3.8 Flash and 3.6 Flash paid prices doubled on 1 January 2027 when introductory pricing ended, from $0.75 to $1.50 per million input tokens and $3.75 to $7.50 per million output tokens on the Standard tier, as printed on Google&#x27;s Gemini API pricing page. Providers publish these changes in advance on their pricing pages, which is why a model change reserve belongs in your budget.</p>
+<p></p>
+<p><strong>Do I need to train my own model?</strong> Almost certainly not for version one. Most founder apps get the value they want from a general model connected to well prepared data, with permissions checked properly and a human review path for high stakes answers. Custom training is the most expensive route and earns its cost only in narrow, specialised cases.</p>
+<p></p>
+<p><strong>Does maintenance cover the AI running costs?</strong> No. Maintenance, at 15 to 20 percent of the build cost per year, covers the app itself: updates, monitoring, store changes and small fixes. The model bill is a separate usage based cost paid to your model provider, and it runs alongside maintenance for as long as the app operates.</p>
+<p></p>
+<h2>Thinking about building an AI app?</h2>
+<p></p>
+<p>Tell us the one job you want the AI to do first, and we will price the build inside the published bands and build the running cost ledger with you, line by line, before you commit to anything. You will leave the conversation knowing both numbers, the build and the monthly bill at your expected usage, with the assumptions in writing. Start with our <a href="https://www.codebaiz.com/our-services/app-development-cost">app development cost page</a> or ask us for an estimate.</p>
+<p></p>
+<p>We are Code Baiz, a Brooklyn, NYC app development team of about 20 engineers. We have launched 300+ mobile and web projects since 2019, building in React Native, React and Node, and we price AI work the way we price everything else: written scope, honest bands, and no quiet exclusions.</p>
+<p></p>
+</body></html>
